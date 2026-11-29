@@ -1,0 +1,14 @@
+{
+  "test_case_id": "E2E-03-Toyota-Fortuner-NoImages",
+  "model_id": "gemini-3.6-flash",
+  "requested_model": "gemini-3.8-flash",
+  "timestamp": "2026-11-29T15:28:18.654797Z",
+  "input_summary": "Base INR 924195.27, Deduction INR 0.0, Adjusted INR 924195.27",
+  "raw_model_response": "# AutoValue India \u2014 Vehicle Appraisal Report\n\n**Workflow Mode:** `AI_ONLY_DEMO`  \n**Valuation Status:** `AI_ESTIMATED_PROVISIONAL`  \n\n---\n\n### 1. Executive Summary\nThis vehicle appraisal was conducted under the **AI_ONLY_DEMO** workflow mode. Based on automated image analysis and baseline algorithmic modeling, no visual defects were identified on the vehicle. \n\n* **Original Base Price:** \u20b9924,195.27\n* **Total Visual Defects Assessed:** 0\n* **Total AI Applied Deduction:** \u20b90.00\n* **Provisional Adjusted Valuation:** \u20b9924,195.27\n\n---\n\n### 2. Original CatBoost Base Valuation (immutable)\nThe baseli",
+  "parsed_response": {
+    "markdown_length": 1988
+  },
+  "validation_result": "PASSED",
+  "api_status": "GEMINI_LIVE",
+  "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.6-flash'."
+}

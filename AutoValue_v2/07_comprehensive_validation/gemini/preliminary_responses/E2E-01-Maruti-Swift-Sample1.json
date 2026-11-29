@@ -1,0 +1,14 @@
+{
+  "test_case_id": "E2E-01-Maruti-Swift-Sample1",
+  "model_id": "gemini-3.6-flash",
+  "requested_model": "gemini-3.8-flash",
+  "timestamp": "2026-11-29T15:27:33.390853Z",
+  "input_summary": "Maruti Swift (1 images)",
+  "raw_model_response": "# AutoValue India \u2014 Preliminary Appraisal Overview\n\n### Vehicle Details\n* **Vehicle:** Maruti Swift\n* **Fuel Type:** Petrol\n* **Transmission:** Manual\n* **Vehicle Age:** 5 years\n* **Odometer:** 42,000 km\n* **Seller Type:** Individual\n\n---\n\n### Base Valuation\n* **CatBoost INR Base Price:** **\u20b95,83,621.01**  \n  *(Note: This is an immutable base value calculated prior to physical condition/damage adj",
+  "parsed_response": {
+    "markdown_length": 883
+  },
+  "validation_result": "PASSED",
+  "api_status": "GEMINI_LIVE",
+  "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.6-flash'."
+}

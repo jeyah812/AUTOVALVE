@@ -1,0 +1,83 @@
+{
+  "appraisal_id": "d2aedd46-303f-4ae6-9877-246d741353b9",
+  "session_id": "5d7e2489-d08d-4555-877e-2529622b71e9",
+  "workflow_mode": "AI_ONLY_DEMO",
+  "created_at": "2026-11-29T15:28:18.654797Z",
+  "tier1_pricing": {
+    "predicted_base_price": 924195.27,
+    "currency": "INR",
+    "model_identifier": "catboost_price_model_v1_0191ad31",
+    "prediction_status": "SUCCESS",
+    "confidence_interval_lower_bound": null,
+    "confidence_interval_upper_bound": null,
+    "confidence_interval_status": "PENDING_EMPIRICAL_CALIBRATION",
+    "is_out_of_vocabulary": false,
+    "out_of_vocabulary_warning": null,
+    "features_used": {
+      "brand": "Toyota",
+      "model": "Fortuner",
+      "vehicle_age": 4,
+      "km_driven": 55000,
+      "seller_type": "Dealer",
+      "fuel_type": "Diesel",
+      "transmission_type": "Automatic",
+      "mileage": null,
+      "engine": null,
+      "max_power": null,
+      "seats": null
+    },
+    "inference_time_ms": 11.98,
+    "log_prediction": 13.73668
+  },
+  "perception_available": true,
+  "cardd_model_identifier": "cardd-yolo11s:sha256:dacbca41954fb5d836a3a975fd0fd8bc4b5f8df75b7ce5315359ea74936ddeca",
+  "detection_batch": null,
+  "uploaded_images": [],
+  "duplicate_image_notices": [],
+  "preliminary_explanation": {
+    "status": "GEMINI_LIVE",
+    "requested_model": "gemini-3.8-flash",
+    "model_used": "gemini-3.6-flash",
+    "markdown": "### AutoValue India \u2014 Preliminary Damage & Valuation Overview\n\n**Vehicle Details**\n* **Make & Model:** Toyota Fortuner\n* **Age:** 4 years\n* **Fuel Type:** Diesel\n* **Transmission:** Automatic\n* **Distance Driven:** 55,000 km\n* **Seller Type:** Dealer\n\n---\n\n### Baseline Valuation\n* **CatBoost Base Valuation:** **\u20b99,24,195.27 INR**  \n  *(Note: This is an immutable baseline price calculated prior to damage adjustments and repair cost modeling.)*\n\n---\n\n### Visual Damage Summary (YOLO Detections)\n* **Detection Status:** Perception Unavailable (`PERCEPTION_UNAVAILABLE`)\n* **Observed Visual Damages:** No raw YOLO damage detections registered.\n\n---\n\n*Disclaimer: Final valuation adjustments are subject to detailed repair-cost modeling and on-site physical inspection. No hidden or structural damages have been assumed or estimated at this stage.*",
+    "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.6-flash'.",
+    "raw_response_excerpt": "### AutoValue India \u2014 Preliminary Damage & Valuation Overview\n\n**Vehicle Details**\n* **Make & Model:** Toyota Fortuner\n* **Age:** 4 years\n* **Fuel Type:** Diesel\n* **Transmission:** Automatic\n* **Distance Driven:** 55,000 km\n* **Seller Type:** Dealer\n\n---\n\n### Baseline Valuation\n* **CatBoost Base Valuation:** **\u20b99,24,195.27 INR**  \n  *(Note: This is an immutable baseline price calculated prior to ",
+    "generated_at": "2026-11-29T15:28:11.280595Z"
+  },
+  "damage_assessment": {
+    "status": "FALLBACK_DETERMINISTIC",
+    "requested_model": "gemini-3.8-flash",
+    "model_used": null,
+    "assessments": [],
+    "raw_response_excerpt": null,
+    "parsed_valid": true,
+    "validation_warnings": [],
+    "notice": "No vehicle images were uploaded; AI visual damage assessment skipped without inventing defects.",
+    "generated_at": "2026-11-29T15:28:11.280595Z"
+  },
+  "provisional_valuation": {
+    "status": "AI_ESTIMATED_PROVISIONAL",
+    "currency": "INR",
+    "predicted_base_price_inr": 924195.27,
+    "total_ai_estimated_deduction_inr": 0.0,
+    "provisional_adjusted_value_inr": 924195.27,
+    "total_repair_cost_min_inr": 0.0,
+    "total_repair_cost_max_inr": 0.0,
+    "deduction_count_applied": 0,
+    "duplicate_suppressed_count": 0,
+    "excessive_deduction_capped": false,
+    "validation_notes": [],
+    "workshop_catalog_status": "SEPARATE_UNVERIFIED_CATALOG_NOT_USED",
+    "disclaimer": "AI_ESTIMATED_PROVISIONAL: Repair costs and deductions are AI-estimated from visible damage cues only. They do not represent certified workshop repair quotations, do not detect hidden structural/mechanical damage, and are not a guaranteed resale market price. Unverified workshop catalog values are excluded."
+  },
+  "final_explanation": {
+    "status": "GEMINI_LIVE",
+    "requested_model": "gemini-3.8-flash",
+    "model_used": "gemini-3.6-flash",
+    "markdown": "# AutoValue India \u2014 Vehicle Appraisal Report\n\n**Workflow Mode:** `AI_ONLY_DEMO`  \n**Valuation Status:** `AI_ESTIMATED_PROVISIONAL`  \n\n---\n\n### 1. Executive Summary\nThis vehicle appraisal was conducted under the **AI_ONLY_DEMO** workflow mode. Based on automated image analysis and baseline algorithmic modeling, no visual defects were identified on the vehicle. \n\n* **Original Base Price:** \u20b9924,195.27\n* **Total Visual Defects Assessed:** 0\n* **Total AI Applied Deduction:** \u20b90.00\n* **Provisional Adjusted Valuation:** \u20b9924,195.27\n\n---\n\n### 2. Original CatBoost Base Valuation (immutable)\nThe baseline valuation for this vehicle is computed via our immutable CatBoost pricing engine prior to physical visual damage adjustments.\n\n* **CatBoost Base Price:** **\u20b9924,195.27 INR** *(Immutable)*\n\n---\n\n### 3. YOLO Damage Detections & Gemini Assessment\nVisual inspection was processed via automated object detection models (YOLO) and multimodal AI assessment (Gemini).\n\n* **Raw YOLO Detections Count:** `0`\n* **Damage Assessment Status:** `FALLBACK_DETERMINISTIC`\n* **Assessed Defects List:** None detected (`[]`)\n\n---\n\n### 4. Estimated Repair Cost Range & Applied Deduction\nBased on the visual damage assessment results, repair cost ranges and financial deductions are calculated as follows:\n\n* **Estimated Repair Cost (Minimum):** \u20b90.00 INR\n* **Estimated Repair Cost (Maximum):** \u20b90.00 INR\n* **Total AI Estimated Deduction:** **\u20b90.00 INR**\n\n---\n\n### 5. Provisional Adjusted Value & Disclaimers\n\n#### Final Valuation Figure\n* **Provisional Adjusted Value:** **\u20b9924,195.27 INR**\n* **Valuation Label:** `AI_ESTIMATED_PROVISIONAL` *(Non-guaranteed)*\n\n---\n\n#### Important Disclaimers\n> **AI_ESTIMATED_PROVISIONAL:** Repair costs and deductions are AI-estimated from visible damage cues only. They do not represent certified workshop repair quotations, do not detect hidden structural/mechanical damage, and are not a guaranteed resale market price. Unverified workshop catalog values are excluded.",
+    "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.6-flash'.",
+    "raw_response_excerpt": "# AutoValue India \u2014 Vehicle Appraisal Report\n\n**Workflow Mode:** `AI_ONLY_DEMO`  \n**Valuation Status:** `AI_ESTIMATED_PROVISIONAL`  \n\n---\n\n### 1. Executive Summary\nThis vehicle appraisal was conducted under the **AI_ONLY_DEMO** workflow mode. Based on automated image analysis and baseline algorithmic modeling, no visual defects were identified on the vehicle. \n\n* **Original Base Price:** \u20b9924,195.27\n* **Total Visual Defects Assessed:** 0\n* **Total AI Applied Deduction:** \u20b90.00\n* **Provisional Adjusted Valuation:** \u20b9924,195.27\n\n---\n\n### 2. Original CatBoost Base Valuation (immutable)\nThe baseli",
+    "generated_at": "2026-11-29T15:28:18.654797Z"
+  },
+  "human_review_required": false,
+  "legacy_governance_untouched": true
+}

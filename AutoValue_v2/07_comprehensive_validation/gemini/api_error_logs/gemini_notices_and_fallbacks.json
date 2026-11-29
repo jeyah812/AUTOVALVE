@@ -1,0 +1,122 @@
+[
+  {
+    "test_case_id": "E2E-01-Maruti-Swift-Sample1",
+    "stage": "preliminary",
+    "requested_model": "gemini-3.8-flash",
+    "model_used": "gemini-3.6-flash",
+    "status": "GEMINI_LIVE",
+    "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.6-flash'."
+  },
+  {
+    "test_case_id": "E2E-01-Maruti-Swift-Sample1",
+    "stage": "assessment",
+    "requested_model": "gemini-3.8-flash",
+    "model_used": "gemini-3.5-flash-lite",
+    "status": "GEMINI_LIVE",
+    "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.5-flash-lite'."
+  },
+  {
+    "test_case_id": "E2E-01-Maruti-Swift-Sample1",
+    "stage": "final",
+    "requested_model": "gemini-3.8-flash",
+    "model_used": "gemini-3.5-flash-lite",
+    "status": "GEMINI_LIVE",
+    "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.5-flash-lite'."
+  },
+  {
+    "test_case_id": "E2E-02-Hyundai-Creta-CleanView3",
+    "stage": "preliminary",
+    "requested_model": "gemini-3.8-flash",
+    "model_used": "gemini-3.6-flash",
+    "status": "GEMINI_LIVE",
+    "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.6-flash'."
+  },
+  {
+    "test_case_id": "E2E-02-Hyundai-Creta-CleanView3",
+    "stage": "assessment",
+    "requested_model": "gemini-3.8-flash",
+    "model_used": "gemini-3.6-flash",
+    "status": "GEMINI_LIVE",
+    "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.6-flash'."
+  },
+  {
+    "test_case_id": "E2E-02-Hyundai-Creta-CleanView3",
+    "stage": "final",
+    "requested_model": "gemini-3.8-flash",
+    "model_used": "gemini-3.6-flash",
+    "status": "GEMINI_LIVE",
+    "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.6-flash'."
+  },
+  {
+    "test_case_id": "E2E-03-Toyota-Fortuner-NoImages",
+    "stage": "preliminary",
+    "requested_model": "gemini-3.8-flash",
+    "model_used": "gemini-3.6-flash",
+    "status": "GEMINI_LIVE",
+    "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.6-flash'."
+  },
+  {
+    "test_case_id": "E2E-03-Toyota-Fortuner-NoImages",
+    "stage": "assessment",
+    "requested_model": "gemini-3.8-flash",
+    "model_used": null,
+    "status": "FALLBACK_DETERMINISTIC",
+    "notice": "No vehicle images were uploaded; AI visual damage assessment skipped without inventing defects."
+  },
+  {
+    "test_case_id": "E2E-03-Toyota-Fortuner-NoImages",
+    "stage": "final",
+    "requested_model": "gemini-3.8-flash",
+    "model_used": "gemini-3.6-flash",
+    "status": "GEMINI_LIVE",
+    "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.6-flash'."
+  },
+  {
+    "test_case_id": "E2E-04-Maruti-MultiAngle-1and2",
+    "stage": "preliminary",
+    "requested_model": "gemini-3.8-flash",
+    "model_used": "gemini-3.6-flash",
+    "status": "GEMINI_LIVE",
+    "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.6-flash'."
+  },
+  {
+    "test_case_id": "E2E-04-Maruti-MultiAngle-1and2",
+    "stage": "assessment",
+    "requested_model": "gemini-3.8-flash",
+    "model_used": "gemini-3.6-flash",
+    "status": "GEMINI_LIVE",
+    "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.6-flash'."
+  },
+  {
+    "test_case_id": "E2E-04-Maruti-MultiAngle-1and2",
+    "stage": "final",
+    "requested_model": "gemini-3.8-flash",
+    "model_used": "gemini-3.6-flash",
+    "status": "GEMINI_LIVE",
+    "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.6-flash'."
+  },
+  {
+    "test_case_id": "E2E-05-Tesla-OOV-NoImages",
+    "stage": "preliminary",
+    "requested_model": "gemini-3.8-flash",
+    "model_used": "gemini-3.5-flash-lite",
+    "status": "GEMINI_LIVE",
+    "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.5-flash-lite'."
+  },
+  {
+    "test_case_id": "E2E-05-Tesla-OOV-NoImages",
+    "stage": "assessment",
+    "requested_model": "gemini-3.8-flash",
+    "model_used": null,
+    "status": "FALLBACK_DETERMINISTIC",
+    "notice": "No vehicle images were uploaded; AI visual damage assessment skipped without inventing defects."
+  },
+  {
+    "test_case_id": "E2E-05-Tesla-OOV-NoImages",
+    "stage": "final",
+    "requested_model": "gemini-3.8-flash",
+    "model_used": "gemini-3.5-flash-lite",
+    "status": "GEMINI_LIVE",
+    "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.5-flash-lite'."
+  }
+]

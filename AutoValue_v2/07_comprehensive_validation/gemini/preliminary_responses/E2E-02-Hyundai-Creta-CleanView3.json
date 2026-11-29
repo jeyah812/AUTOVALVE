@@ -1,0 +1,14 @@
+{
+  "test_case_id": "E2E-02-Hyundai-Creta-CleanView3",
+  "model_id": "gemini-3.6-flash",
+  "requested_model": "gemini-3.8-flash",
+  "timestamp": "2026-11-29T15:28:06.263158Z",
+  "input_summary": "Hyundai Creta (1 images)",
+  "raw_model_response": "### Preliminary Damage & Valuation Overview\n\n#### **Vehicle Specifications Summary**\n* **Make & Model:** Hyundai Creta\n* **Age:** 3 Years\n* **Transmission:** Automatic\n* **Fuel Type:** Diesel\n* **Kilometers Driven:** 28,000 km\n* **Seller Type:** Dealer\n\n---\n\n#### **Base Market Valuation**\n* **CatBoost Base Valuation:** **\u20b910,75,017.52**  \n  *(Note: This base valuation is calculated prior to final ",
+  "parsed_response": {
+    "markdown_length": 853
+  },
+  "validation_result": "PASSED",
+  "api_status": "GEMINI_LIVE",
+  "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.6-flash'."
+}

@@ -1,0 +1,13 @@
+file_name,cohort,width,height,batch_status,damage_class,confidence,bbox_xyxy,inference_time_ms,review_status
+sample_car_view1.jpg,authentic_unannotated,300,300,CANDIDATE_DEFECTS_DETECTED,dent,0.2738,"[0.2725, 0.3005, 0.9532, 0.8547]",4244.04,PENDING_REVIEW
+sample_car_view2.jpg,authentic_unannotated,300,300,CANDIDATE_DEFECTS_DETECTED,dent,0.3659,"[0.1509, 0.4566, 0.8522, 0.7197]",149.76,PENDING_REVIEW
+sample_car_view3.jpg,authentic_unannotated,300,300,ZERO_DETECTIONS_LOGGED,NONE,,,163.4,N/A
+degraded_blurry_sample1.jpg,degraded_blurry_real,300,300,ZERO_DETECTIONS_LOGGED,NONE,,,132.88,N/A
+degraded_dark_sample1.jpg,degraded_dark_real,300,300,ZERO_DETECTIONS_LOGGED,NONE,,,155.92,N/A
+cardd_val_000970_glass_shatter.jpg,pre_annotated_val_example,1000,667,CANDIDATE_DEFECTS_DETECTED,tire_flat,0.9483,"[0.1479, 0.028, 0.7995, 0.9183]",165.23,PENDING_REVIEW
+cardd_val_001193_crack.jpg,pre_annotated_val_example,1000,750,CANDIDATE_DEFECTS_DETECTED,scratch,0.8391,"[0.0682, 0.4246, 0.6754, 0.7575]",156.72,PENDING_REVIEW
+cardd_val_001193_crack.jpg,pre_annotated_val_example,1000,750,CANDIDATE_DEFECTS_DETECTED,dent,0.5038,"[0.2054, 0.0002, 0.5954, 0.3962]",156.72,PENDING_REVIEW
+cardd_val_001331_scratches.jpg,pre_annotated_val_example,1000,750,CANDIDATE_DEFECTS_DETECTED,scratch,0.84,"[0.0022, 0.0354, 1.0, 0.6995]",133.92,PENDING_REVIEW
+cardd_val_002172_scratch.jpg,pre_annotated_val_example,1000,667,ZERO_DETECTIONS_LOGGED,NONE,,,106.07,N/A
+cardd_val_003710_scratch.jpg,pre_annotated_val_example,1000,625,ZERO_DETECTIONS_LOGGED,NONE,,,140.44,N/A
+cardd_val_003785_tire_flat.jpg,pre_annotated_val_example,1000,563,CANDIDATE_DEFECTS_DETECTED,glass_shatter,0.9532,"[0.1281, 0.0643, 0.945, 0.8943]",132.11,PENDING_REVIEW

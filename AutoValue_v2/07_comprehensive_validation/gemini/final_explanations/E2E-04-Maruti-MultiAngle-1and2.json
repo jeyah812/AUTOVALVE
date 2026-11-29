@@ -1,0 +1,14 @@
+{
+  "test_case_id": "E2E-04-Maruti-MultiAngle-1and2",
+  "model_id": "gemini-3.6-flash",
+  "requested_model": "gemini-3.8-flash",
+  "timestamp": "2026-11-29T15:28:49.572452Z",
+  "input_summary": "Base INR 741841.13, Deduction INR 0.0, Adjusted INR 741841.13",
+  "raw_model_response": "# Vehicle Appraisal Report\n\n**Workflow Mode:** AI_ONLY_DEMO  \n**Valuation Status:** AI_ESTIMATED_PROVISIONAL  \n\n---\n\n### 1. Executive Summary\n\nThis vehicle appraisal report presents the valuation results generated under the **AI_ONLY_DEMO** workflow mode. The appraisal integrates an automated baseline market price with computer vision damage detection (**YOLO**) and multi-modal assessment (**Gemini Live**).\n\n* **Original Base Price:** \u20b97,41,841.13 INR\n* **Total AI Estimated Deduction:** \u20b90.00 INR\n* **Provisional Adjusted Value:** \u20b97,41,841.13 INR\n* **Detected Potential Defects:** 2 raw detecti",
+  "parsed_response": {
+    "markdown_length": 2723
+  },
+  "validation_result": "PASSED",
+  "api_status": "GEMINI_LIVE",
+  "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.6-flash'."
+}

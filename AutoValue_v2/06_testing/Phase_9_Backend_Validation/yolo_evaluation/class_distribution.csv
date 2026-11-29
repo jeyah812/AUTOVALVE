@@ -1,0 +1,7 @@
+damage_class,detections_count,mean_confidence,min_confidence,max_confidence
+dent,3,0.3812,0.2738,0.5038
+scratch,2,0.8395,0.8391,0.84
+crack,0,,,
+glass_shatter,1,0.9532,0.9532,0.9532
+lamp_broken,0,,,
+tire_flat,1,0.9483,0.9483,0.9483

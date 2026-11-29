@@ -1,0 +1,23 @@
+AutoValue India — Phase 9 Environment Report
+============================================
+OS: Windows-10-10.0.26200-SP0
+Machine / Processor: AMD64 / AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD
+Python: 3.11.9 (C:\Program Files\Python311\python.exe)
+torch: 2.15.0+cpu | cuda_available: False
+ultralytics: 8.4.216
+fastapi: 0.165.0
+pydantic: 2.13.4
+catboost: 1.2.10
+
+Model Checkpoints Verified:
+  models/catboost_price_model.pkl -> SHA-256: 0191ad318044fab39b88946ebdb5846b560bdc16e75ccdc7e33c0a838b1bf53f
+  models/cardd_best.pt            -> SHA-256: dacbca41954fb5d836a3a975fd0fd8bc4b5f8df75b7ce5315359ea74936ddeca (AUTHENTIC CarDD)
+  models/best.pt                  -> SHA-256: 85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5 (REJECTED COCO)
+  models/yolo11s.pt               -> SHA-256: 85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5 (REJECTED COCO)
+
+.env Keys Present (Values Scrubbed):
+  - GEMINI_API_KEY=<SET>
+  - GEMINI_MODEL_ID=<SET>
+  - AUTOVALUE_ALLOWED_ORIGINS=<SET>
+  - AUTOVALUE_CARDD_CHECKPOINT_PATH=<SET>
+  - AUTOVALUE_CARDD_DEVICE=<SET>

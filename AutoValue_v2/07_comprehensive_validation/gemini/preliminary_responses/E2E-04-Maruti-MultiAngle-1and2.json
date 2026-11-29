@@ -1,0 +1,14 @@
+{
+  "test_case_id": "E2E-04-Maruti-MultiAngle-1and2",
+  "model_id": "gemini-3.6-flash",
+  "requested_model": "gemini-3.8-flash",
+  "timestamp": "2026-11-29T15:28:49.572452Z",
+  "input_summary": "Maruti Baleno (2 images)",
+  "raw_model_response": "# AutoValue India \u2014 Preliminary Appraisal Overview\n\n### Vehicle Summary\n* **Make & Model:** Maruti Baleno\n* **Age:** 4 years\n* **Distance Driven:** 33,000 km\n* **Fuel Type:** Petrol\n* **Transmission:** Manual\n* **Seller Type:** Individual\n\n---\n\n### Baseline Market Valuation (CatBoost Model)\n* **Immutable Base Price:** **\u20b97,41,841.13 INR**  \n*(Note: This represents the baseline market value derived",
+  "parsed_response": {
+    "markdown_length": 1168
+  },
+  "validation_result": "PASSED",
+  "api_status": "GEMINI_LIVE",
+  "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.6-flash'."
+}

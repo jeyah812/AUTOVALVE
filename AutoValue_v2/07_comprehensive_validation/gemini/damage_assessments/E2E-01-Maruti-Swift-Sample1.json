@@ -1,0 +1,37 @@
+{
+  "test_case_id": "E2E-01-Maruti-Swift-Sample1",
+  "model_id": "gemini-3.5-flash-lite",
+  "requested_model": "gemini-3.8-flash",
+  "timestamp": "2026-11-29T15:27:33.390853Z",
+  "input_summary": "1 uploaded images, 1 YOLO detections",
+  "raw_model_response": "{\n  \"assessments\": [\n    {\n      \"damage_id\": \"042f47a9-0217-453f-b759-ab247c718e39\",\n      \"damage_category\": \"dent\",\n      \"estimated_severity\": \"minor\",\n      \"visual_observations\": \"The front bumper and hood area appear generally clean with no pronounced surface deformation visible in the low-resolution image.\",\n      \"estimated_repair_cost_min\": 0.0,\n      \"estimated_repair_cost_max\": 1500.0,\n      \"suggested_deduction\": 0.0,\n      \"uncertainty\": \"YOLO confidence is low (0.2738) and the image resolution is limited (300x300), making fine surface details hard to verify.\",\n      \"explanation\": \"No significant physical dent or major structural distortion is clearly discernible on the front fascia; provisional cost estimation reflects potential minor touch-ups or false positive considerati",
+  "parsed_response": [
+    {
+      "damage_id": "042f47a9-0217-453f-b759-ab247c718e39",
+      "damage_category": "dent",
+      "estimated_severity": "minor",
+      "visual_observations": "The front bumper and hood area appear generally clean with no pronounced surface deformation visible in the low-resolution image.",
+      "estimated_repair_cost_min": 0.0,
+      "estimated_repair_cost_max": 1500.0,
+      "suggested_deduction": 0.0,
+      "uncertainty": "YOLO confidence is low (0.2738) and the image resolution is limited (300x300), making fine surface details hard to verify.",
+      "explanation": "No significant physical dent or major structural distortion is clearly discernible on the front fascia; provisional cost estimation reflects potential minor touch-ups or false positive consideration.",
+      "is_duplicate": false,
+      "duplicate_of_damage_id": null,
+      "deduction_counted": true,
+      "applied_deduction": 0.0,
+      "source_image_id": "ea4fce86-2eba-4f63-bbee-2e8722f654b1",
+      "source_vehicle_view": "front",
+      "yolo_confidence": 0.27381041646003723,
+      "bbox_xyxy": [
+        0.27251720428466797,
+        0.30052220821380615,
+        0.9531592726707458,
+        0.8547285199165344
+      ]
+    }
+  ],
+  "validation_result": "VALID",
+  "api_status": "GEMINI_LIVE",
+  "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.5-flash-lite'."
+}

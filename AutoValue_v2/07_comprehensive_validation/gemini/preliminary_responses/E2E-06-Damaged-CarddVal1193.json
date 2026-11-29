@@ -1,0 +1,14 @@
+{
+  "test_case_id": "E2E-06-Damaged-CarddVal1193",
+  "model_id": "gemini-3.6-flash",
+  "requested_model": "gemini-3.8-flash",
+  "timestamp": "2026-11-29T15:30:30.856047Z",
+  "input_summary": "Hyundai i20 (1 damaged vehicle image)",
+  "raw_model_response": "# AutoValue India \u2014 Preliminary Appraisal Overview\n\n### Vehicle Summary\n* **Make & Model:** Hyundai i20\n* **Fuel & Transmission:** Petrol | Manual\n* **Age & Usage:** 4 years old | 35,000 km\n* **Seller Type:** Dealer\n\n---\n\n### Base Valuation\n* **Immutable CatBoost Base Price:** **\u20b9697,804.73**\n\n---\n\n### Visual Damage Detections (Raw YOLO Output)\nThe following candidate surface defects were identifi",
+  "parsed_response": {
+    "markdown_length": 786
+  },
+  "validation_result": "PASSED",
+  "api_status": "GEMINI_LIVE",
+  "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.6-flash'."
+}

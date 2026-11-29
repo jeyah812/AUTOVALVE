@@ -1,0 +1,108 @@
+{
+  "appraisal_id": "e9f17190-5f48-41c7-96c5-32da2dccdc9a",
+  "session_id": "b4a21366-5acb-468d-9193-274abf32a31d",
+  "workflow_mode": "AI_ONLY_DEMO",
+  "created_at": "2026-11-29T15:28:06.263158Z",
+  "tier1_pricing": {
+    "predicted_base_price": 1075017.52,
+    "currency": "INR",
+    "model_identifier": "catboost_price_model_v1_0191ad31",
+    "prediction_status": "SUCCESS",
+    "confidence_interval_lower_bound": null,
+    "confidence_interval_upper_bound": null,
+    "confidence_interval_status": "PENDING_EMPIRICAL_CALIBRATION",
+    "is_out_of_vocabulary": false,
+    "out_of_vocabulary_warning": null,
+    "features_used": {
+      "brand": "Hyundai",
+      "model": "Creta",
+      "vehicle_age": 3,
+      "km_driven": 28000,
+      "seller_type": "Dealer",
+      "fuel_type": "Diesel",
+      "transmission_type": "Automatic",
+      "mileage": null,
+      "engine": null,
+      "max_power": null,
+      "seats": null
+    },
+    "inference_time_ms": 15.39,
+    "log_prediction": 13.887848
+  },
+  "perception_available": true,
+  "cardd_model_identifier": "cardd-yolo11s:sha256:dacbca41954fb5d836a3a975fd0fd8bc4b5f8df75b7ce5315359ea74936ddeca",
+  "detection_batch": {
+    "status": "ZERO_DETECTIONS_LOGGED",
+    "image_results": [
+      {
+        "image_id": "02574cc5-2918-48bb-927b-5b4717c37327",
+        "image_reference": "sample_car_view3.jpg",
+        "vehicle_view": "rear",
+        "model_identifier": "cardd-yolo11s:sha256:dacbca41954fb5d836a3a975fd0fd8bc4b5f8df75b7ce5315359ea74936ddeca",
+        "inference_time_ms": 203.83209999999963,
+        "detection_count": 0
+      }
+    ],
+    "detections": [],
+    "interpretation_note": "Detections are unreviewed candidates. Zero detections do not establish that a vehicle is undamaged."
+  },
+  "uploaded_images": [
+    {
+      "image_id": "02574cc5-2918-48bb-927b-5b4717c37327",
+      "file_name": "sample_car_view3.jpg",
+      "mime_type": "image/jpeg",
+      "width": 300,
+      "height": 300,
+      "vehicle_view": "rear",
+      "sha256_hash": "7edb4610014969773d29f831c73c349e49917a31b704501cb013bda300f0c900",
+      "image_url": "/api/ai-demo/appraisals/b4a21366-5acb-468d-9193-274abf32a31d/images/02574cc5-2918-48bb-927b-5b4717c37327"
+    }
+  ],
+  "duplicate_image_notices": [],
+  "preliminary_explanation": {
+    "status": "GEMINI_LIVE",
+    "requested_model": "gemini-3.8-flash",
+    "model_used": "gemini-3.6-flash",
+    "markdown": "### Preliminary Damage & Valuation Overview\n\n#### **Vehicle Specifications Summary**\n* **Make & Model:** Hyundai Creta\n* **Age:** 3 Years\n* **Transmission:** Automatic\n* **Fuel Type:** Diesel\n* **Kilometers Driven:** 28,000 km\n* **Seller Type:** Dealer\n\n---\n\n#### **Base Market Valuation**\n* **CatBoost Base Valuation:** **\u20b910,75,017.52**  \n  *(Note: This base valuation is calculated prior to final physical repair-cost modeling.)*\n\n---\n\n#### **Visual Perception & Damage Detection Summary**\n* **YOLO Detections:** `ZERO_DETECTIONS_LOGGED` (No exterior visual damage identified in the analyzed imagery).\n* **Perception Status:** Visual perception operational. No external structural or cosmetic defects detected in raw image feeds.\n\n---\n*Disclaimer: Final valuation remains subject to full mechanical inspection and comprehensive repair-cost modeling.*",
+    "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.6-flash'.",
+    "raw_response_excerpt": "### Preliminary Damage & Valuation Overview\n\n#### **Vehicle Specifications Summary**\n* **Make & Model:** Hyundai Creta\n* **Age:** 3 Years\n* **Transmission:** Automatic\n* **Fuel Type:** Diesel\n* **Kilometers Driven:** 28,000 km\n* **Seller Type:** Dealer\n\n---\n\n#### **Base Market Valuation**\n* **CatBoost Base Valuation:** **\u20b910,75,017.52**  \n  *(Note: This base valuation is calculated prior to final ",
+    "generated_at": "2026-11-29T15:27:46.446919Z"
+  },
+  "damage_assessment": {
+    "status": "GEMINI_LIVE",
+    "requested_model": "gemini-3.8-flash",
+    "model_used": "gemini-3.6-flash",
+    "assessments": [],
+    "raw_response_excerpt": "{\"assessments\":[],\"overall_uncertainty\":\"The image is low resolution (300x300 pixels) and shows a Toyota front fascia, which mismatches the payload metadata (Hyundai Creta / rear view). No visible damage candidates were detected by YOLO or visually observed on the front bumper, hood, headlights, or windshield.\"}",
+    "parsed_valid": true,
+    "validation_warnings": [],
+    "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.6-flash'.",
+    "generated_at": "2026-11-29T15:27:56.807041Z"
+  },
+  "provisional_valuation": {
+    "status": "AI_ESTIMATED_PROVISIONAL",
+    "currency": "INR",
+    "predicted_base_price_inr": 1075017.52,
+    "total_ai_estimated_deduction_inr": 0.0,
+    "provisional_adjusted_value_inr": 1075017.52,
+    "total_repair_cost_min_inr": 0.0,
+    "total_repair_cost_max_inr": 0.0,
+    "deduction_count_applied": 0,
+    "duplicate_suppressed_count": 0,
+    "excessive_deduction_capped": false,
+    "validation_notes": [],
+    "workshop_catalog_status": "SEPARATE_UNVERIFIED_CATALOG_NOT_USED",
+    "disclaimer": "AI_ESTIMATED_PROVISIONAL: Repair costs and deductions are AI-estimated from visible damage cues only. They do not represent certified workshop repair quotations, do not detect hidden structural/mechanical damage, and are not a guaranteed resale market price. Unverified workshop catalog values are excluded."
+  },
+  "final_explanation": {
+    "status": "GEMINI_LIVE",
+    "requested_model": "gemini-3.8-flash",
+    "model_used": "gemini-3.6-flash",
+    "markdown": "# AutoValue India Valuation & Appraisal Report\n\n---\n\n### 1. Executive Summary\n* **Workflow Mode:** `AI_ONLY_DEMO`\n* **Valuation Status:** `AI_ESTIMATED_PROVISIONAL`\n* **Damage Assessment Status:** `GEMINI_LIVE`\n\nThis automated appraisal report presents the vehicle valuation generated under the `AI_ONLY_DEMO` workflow. Based on the initial statistical model and visual defect detection pipeline, no visual defects were identified. Consequently, the provisional adjusted valuation matches the baseline valuation without any deductions applied.\n\n---\n\n### 2. Original CatBoost Base Valuation (immutable)\n* **Original CatBoost Base Price:** **\u20b91,075,017.52**\n\n*Note: The original CatBoost base valuation represents the immutable baseline valuation calculated prior to any visual damage deductions or adjustments.*\n\n---\n\n### 3. YOLO Damage Detections & Gemini Assessment\n* **Damage Assessment Pipeline:** `GEMINI_LIVE`\n* **Raw YOLO Detections Count:** `0`\n* **Assessed Defects List:** None (`[]`)\n\nNo visual defects were detected by the computer vision models during the appraisal process.\n\n---\n\n### 4. Estimated Repair Cost Range & Applied Deduction\n* **Minimum Estimated Repair Cost:** **\u20b90.0**\n* **Maximum Estimated Repair Cost:** **\u20b90.0**\n* **Total AI Estimated Deduction:** **\u20b90.0**\n\nBecause no visible damages or defects were confirmed, the estimated repair cost range and total applied deduction remain at **\u20b90.0**. Unverified workshop catalog entries are explicitly excluded and not presented as certified quotations.\n\n---\n\n### 5. Provisional Adjusted Value & Disclaimers\n\n* **Provisional Adjusted Value:** **\u20b91,075,017.52**\n* **Final Valuation Status:** `AI_ESTIMATED_PROVISIONAL`\n\n#### Mandatory Disclaimer\n> **AI_ESTIMATED_PROVISIONAL:** Repair costs and deductions are AI-estimated from visible damage cues only. They do not represent certified workshop repair quotations, do not detect hidden structural/mechanical damage, and are not a guaranteed resale market price. Unverified workshop catalog values are excluded.",
+    "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.6-flash'.",
+    "raw_response_excerpt": "# AutoValue India Valuation & Appraisal Report\n\n---\n\n### 1. Executive Summary\n* **Workflow Mode:** `AI_ONLY_DEMO`\n* **Valuation Status:** `AI_ESTIMATED_PROVISIONAL`\n* **Damage Assessment Status:** `GEMINI_LIVE`\n\nThis automated appraisal report presents the vehicle valuation generated under the `AI_ONLY_DEMO` workflow. Based on the initial statistical model and visual defect detection pipeline, no visual defects were identified. Consequently, the provisional adjusted valuation matches the baseline valuation without any deductions applied.\n\n---\n\n### 2. Original CatBoost Base Valuation (immutable",
+    "generated_at": "2026-11-29T15:28:06.263158Z"
+  },
+  "human_review_required": false,
+  "legacy_governance_untouched": true
+}

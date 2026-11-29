@@ -1,0 +1,17 @@
+# AutoValue India — Comprehensive Validation Evidence (`07_comprehensive_validation`)
+
+This directory contains verified outputs, raw live Gemini JSON responses, YOLO CPU inference logs/CSVs/annotated frames, CatBoost pricing/provisional valuation CSVs, end-to-end REST scenario reports, and the full 386-test pytest suite results for the **AutoValue India (`AI_ONLY_DEMO`)** integration milestone.
+
+All previous validation artifacts (including `AutoValue_v2/06_testing/Phase_9_Backend_Validation/`) remain preserved untouched. No API keys, authorization headers, or `.env` secrets are stored in this directory.
+
+## Directory Map
+
+- [FINAL_VALIDATION_REPORT.md](file:///c:/Users/Harshini%20Darshan/OneDrive/Desktop/auto/AutoValue_v2/07_comprehensive_validation/FINAL_VALIDATION_REPORT.md) — Complete 15-point final validation summary.
+- [TEST_CASE_MATRIX.csv](file:///c:/Users/Harshini%20Darshan/OneDrive/Desktop/auto/AutoValue_v2/07_comprehensive_validation/TEST_CASE_MATRIX.csv) — All 386 executed pytest cases mapped to category and outcome.
+- [SUMMARY.json](file:///c:/Users/Harshini%20Darshan/OneDrive/Desktop/auto/AutoValue_v2/07_comprehensive_validation/SUMMARY.json) — Machine-readable summary counts.
+- `gemini/` — [model_connection_test.json](file:///c:/Users/Harshini%20Darshan/OneDrive/Desktop/auto/AutoValue_v2/07_comprehensive_validation/gemini/model_connection_test.json), `preliminary_responses/` (`6` JSONs), `damage_assessments/` (`6` JSONs), `final_explanations/` (`6` JSONs), and `api_error_logs/` ([gemini_notices_and_fallbacks.json](file:///c:/Users/Harshini%20Darshan/OneDrive/Desktop/auto/AutoValue_v2/07_comprehensive_validation/gemini/api_error_logs/gemini_notices_and_fallbacks.json)).
+- `yolo/` — [predictions.csv](file:///c:/Users/Harshini%20Darshan/OneDrive/Desktop/auto/AutoValue_v2/07_comprehensive_validation/yolo/predictions.csv), [inference_metrics.csv](file:///c:/Users/Harshini%20Darshan/OneDrive/Desktop/auto/AutoValue_v2/07_comprehensive_validation/yolo/inference_metrics.csv), and `annotated_images/` (`11` JPEG overlays).
+- `pricing/` — [base_price_predictions.csv](file:///c:/Users/Harshini%20Darshan/OneDrive/Desktop/auto/AutoValue_v2/07_comprehensive_validation/pricing/base_price_predictions.csv) and [adjusted_valuations.csv](file:///c:/Users/Harshini%20Darshan/OneDrive/Desktop/auto/AutoValue_v2/07_comprehensive_validation/pricing/adjusted_valuations.csv).
+- `end_to_end/` — [scenario_results.csv](file:///c:/Users/Harshini%20Darshan/OneDrive/Desktop/auto/AutoValue_v2/07_comprehensive_validation/end_to_end/scenario_results.csv) and `appraisal_reports/` (`6` complete JSON appraisal payloads).
+- `test_results/` — [pytest_results.txt](file:///c:/Users/Harshini%20Darshan/OneDrive/Desktop/auto/AutoValue_v2/07_comprehensive_validation/test_results/pytest_results.txt), [passed_tests.csv](file:///c:/Users/Harshini%20Darshan/OneDrive/Desktop/auto/AutoValue_v2/07_comprehensive_validation/test_results/passed_tests.csv), [failed_tests.csv](file:///c:/Users/Harshini%20Darshan/OneDrive/Desktop/auto/AutoValue_v2/07_comprehensive_validation/test_results/failed_tests.csv), and [skipped_tests.csv](file:///c:/Users/Harshini%20Darshan/OneDrive/Desktop/auto/AutoValue_v2/07_comprehensive_validation/test_results/skipped_tests.csv).
+- `logs/` — [backend.log](file:///c:/Users/Harshini%20Darshan/OneDrive/Desktop/auto/AutoValue_v2/07_comprehensive_validation/logs/backend.log) and [execution.log](file:///c:/Users/Harshini%20Darshan/OneDrive/Desktop/auto/AutoValue_v2/07_comprehensive_validation/logs/execution.log).

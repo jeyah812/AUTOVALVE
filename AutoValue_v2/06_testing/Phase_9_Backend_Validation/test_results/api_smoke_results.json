@@ -1,0 +1,67 @@
+{
+  "health": {
+    "status": "ok",
+    "catboost_loaded": true,
+    "catboost_model_identifier": "catboost_price_model_v1_0191ad31",
+    "catboost_sha256": "0191ad318044fab39b88946ebdb5846b560bdc16e75ccdc7e33c0a838b1bf53f",
+    "perception_configured": true,
+    "cardd_model_identifier": "cardd-yolo11s:sha256:dacbca41954fb5d836a3a975fd0fd8bc4b5f8df75b7ce5315359ea74936ddeca",
+    "cardd_expected_sha256": "dacbca41954fb5d836a3a975fd0fd8bc4b5f8df75b7ce5315359ea74936ddeca",
+    "gemini_configured": true,
+    "repair_catalog_verification_status": "UNVERIFIED_PENDING_EMPIRICAL_AUDIT"
+  },
+  "metadata_summary": {
+    "status_code": 200,
+    "trained_brands_count": 32,
+    "trained_models_count": 120,
+    "damage_classes": [
+      "dent",
+      "scratch",
+      "crack",
+      "glass_shatter",
+      "lamp_broken",
+      "tire_flat"
+    ],
+    "severities": [
+      "minor",
+      "moderate",
+      "severe"
+    ],
+    "vehicle_views": [
+      "front",
+      "rear",
+      "side_left",
+      "side_right",
+      "engine_bay",
+      "interior",
+      "unspecified"
+    ]
+  },
+  "model_lab_summary": {
+    "status_code": 200,
+    "pricing_models_count": 7,
+    "example_images_count": 9,
+    "test_374_map50": 0.75,
+    "repair_catalog_verification_status": "UNVERIFIED_PENDING_EMPIRICAL_AUDIT"
+  },
+  "live_workflow": {
+    "create_status": 201,
+    "session_id": "142d439f-4aa4-4874-924d-3948901db1b3",
+    "tier1_base_price_inr": 583621.01,
+    "perception_available": true,
+    "initial_assessment_state": "DEFECTS_AWAITING_REVIEW",
+    "initial_detections_count": 1,
+    "premature_finalize_status": 409,
+    "premature_finalize_detail": "Cannot finalize appraisal while candidate detections remain pending review.",
+    "review_submit_status": 200,
+    "review_status": "REVIEW_COMPLETED",
+    "finalize_status": 200,
+    "final_assessment_state": "DEFECTS_CONFIRMED",
+    "tier3_repair_status": "Repair estimate unavailable",
+    "min_adjusted_price_inr": null,
+    "governance_compliant": true,
+    "gemini_explanation_status": "FALLBACK_TEMPLATE",
+    "gemini_model_used": "gemini-1.5-flash",
+    "gemini_notice": "Gemini request failed (404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}); using deterministic fallback."
+  }
+}

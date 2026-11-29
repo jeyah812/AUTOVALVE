@@ -1,0 +1,7 @@
+scenario_id,http_status,images_count,yolo_detections,damage_assessment_status,damage_model_used,total_deduction_inr,provisional_adjusted_value_inr,final_explanation_status
+E2E-01-Maruti-Swift-Sample1,201,1,1,GEMINI_LIVE,gemini-3.5-flash-lite,0.0,583621.01,GEMINI_LIVE
+E2E-02-Hyundai-Creta-CleanView3,201,1,0,GEMINI_LIVE,gemini-3.6-flash,0.0,1075017.52,GEMINI_LIVE
+E2E-03-Toyota-Fortuner-NoImages,201,0,0,FALLBACK_DETERMINISTIC,,0.0,924195.27,GEMINI_LIVE
+E2E-04-Maruti-MultiAngle-1and2,201,2,2,GEMINI_LIVE,gemini-3.6-flash,0.0,741841.13,GEMINI_LIVE
+E2E-05-Tesla-OOV-NoImages,201,0,0,FALLBACK_DETERMINISTIC,,0.0,975921.33,GEMINI_LIVE
+E2E-06-Damaged-CarddVal1193,201,1,2,GEMINI_LIVE,gemini-3.5-flash-lite,12000.0,685804.73,GEMINI_LIVE

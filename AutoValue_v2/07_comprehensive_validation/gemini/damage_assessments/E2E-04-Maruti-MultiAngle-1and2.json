@@ -1,0 +1,61 @@
+{
+  "test_case_id": "E2E-04-Maruti-MultiAngle-1and2",
+  "model_id": "gemini-3.6-flash",
+  "requested_model": "gemini-3.8-flash",
+  "timestamp": "2026-11-29T15:28:49.572452Z",
+  "input_summary": "2 uploaded images, 2 YOLO detections",
+  "raw_model_response": "{\n  \"assessments\": [\n    {\n      \"damage_id\": \"8d792221-1401-4604-8424-aae3a3b00266\",\n      \"damage_category\": \"dent\",\n      \"estimated_severity\": \"minor\",\n      \"visual_observations\": \"Bounding box covers the front bonnet panel. Dark paint finish displays ambient reflections without clear physical distortion or creasing.\",\n      \"estimated_repair_cost_min\": 0,\n      \"estimated_repair_cost_max\": 2500,\n      \"suggested_deduction\": 0,\n      \"uncertainty\": \"Low detection confidence (0.27) combined with surface specular reflections makes dent confirmation uncertain.\",\n      \"explanation\": \"No distinct structural dent is visually confirmed; lighting reflections on the hood panel likely triggered the low-confidence YOLO flag.\"\n    },\n    {\n      \"damage_id\": \"99422a4f-2c1d-4aea-8d58-4ccd2dca7d77",
+  "parsed_response": [
+    {
+      "damage_id": "8d792221-1401-4604-8424-aae3a3b00266",
+      "damage_category": "dent",
+      "estimated_severity": "minor",
+      "visual_observations": "Bounding box covers the front bonnet panel. Dark paint finish displays ambient reflections without clear physical distortion or creasing.",
+      "estimated_repair_cost_min": 0.0,
+      "estimated_repair_cost_max": 2500.0,
+      "suggested_deduction": 0.0,
+      "uncertainty": "Low detection confidence (0.27) combined with surface specular reflections makes dent confirmation uncertain.",
+      "explanation": "No distinct structural dent is visually confirmed; lighting reflections on the hood panel likely triggered the low-confidence YOLO flag.",
+      "is_duplicate": false,
+      "duplicate_of_damage_id": null,
+      "deduction_counted": true,
+      "applied_deduction": 0.0,
+      "source_image_id": "71989194-b932-4d31-8512-c3ee7bb659ab",
+      "source_vehicle_view": "front",
+      "yolo_confidence": 0.27381041646003723,
+      "bbox_xyxy": [
+        0.27251720428466797,
+        0.30052220821380615,
+        0.9531592726707458,
+        0.8547285199165344
+      ]
+    },
+    {
+      "damage_id": "99422a4f-2c1d-4aea-8d58-4ccd2dca7d77",
+      "damage_category": "dent",
+      "estimated_severity": "minor",
+      "visual_observations": "Front fascia and hood display clean gloss paint with minor lighting gradients; no visual panel deformation present.",
+      "estimated_repair_cost_min": 0.0,
+      "estimated_repair_cost_max": 2500.0,
+      "suggested_deduction": 0.0,
+      "uncertainty": "Low detection confidence (0.37) and metadata mismatch (image shows front view while labeled as side_left).",
+      "explanation": "Surface reflections on the front hood panel appear normal with no unambiguous physical denting visible.",
+      "is_duplicate": false,
+      "duplicate_of_damage_id": null,
+      "deduction_counted": true,
+      "applied_deduction": 0.0,
+      "source_image_id": "26e26468-c289-4db9-ac09-271023a38fb5",
+      "source_vehicle_view": "side_left",
+      "yolo_confidence": 0.3659081757068634,
+      "bbox_xyxy": [
+        0.15092802047729492,
+        0.45661962032318115,
+        0.8522361516952515,
+        0.7196958661079407
+      ]
+    }
+  ],
+  "validation_result": "VALID",
+  "api_status": "GEMINI_LIVE",
+  "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.6-flash'."
+}

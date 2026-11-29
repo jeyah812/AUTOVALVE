@@ -1,0 +1,10 @@
+index,file_name,cohort,width,height,inference_time_ms,warmup_first_call,detections_count
+1,sample_car_view1.jpg,unannotated_sample_view,300,300,6283.2,True,1
+2,sample_car_view2.jpg,unannotated_sample_view,300,300,191.47,False,1
+3,sample_car_view3.jpg,unannotated_sample_view,300,300,196.82,False,0
+4,cardd_val_000970_glass_shatter.jpg,pre_annotated_val_example,1000,667,201.9,False,1
+5,cardd_val_001193_crack.jpg,pre_annotated_val_example,1000,750,287.5,False,2
+6,cardd_val_001331_scratches.jpg,pre_annotated_val_example,1000,750,162.18,False,1
+7,cardd_val_002172_scratch.jpg,pre_annotated_val_example,1000,667,156.15,False,0
+8,cardd_val_003710_scratch.jpg,pre_annotated_val_example,1000,625,211.25,False,0
+9,cardd_val_003785_tire_flat.jpg,pre_annotated_val_example,1000,563,209.62,False,1

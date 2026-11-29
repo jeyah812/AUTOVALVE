@@ -1,0 +1,14 @@
+{
+  "test_case_id": "LIVE-GEMINI-CONN-01",
+  "model_id": "gemini-3.5-flash-lite",
+  "requested_model": "gemini-3.8-flash",
+  "timestamp": "2026-11-29T15:26:11.593401+00:00",
+  "input_summary": "JSON connectivity prompt to Gemini generateContent",
+  "raw_model_response": "{\"connection_ok\": true}",
+  "parsed_response": {
+    "ok": true
+  },
+  "validation_result": "PASSED_LIVE",
+  "api_status": "GEMINI_LIVE",
+  "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.5-flash-lite'."
+}

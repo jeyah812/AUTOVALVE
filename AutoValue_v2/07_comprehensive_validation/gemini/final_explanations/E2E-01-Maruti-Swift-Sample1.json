@@ -1,0 +1,14 @@
+{
+  "test_case_id": "E2E-01-Maruti-Swift-Sample1",
+  "model_id": "gemini-3.5-flash-lite",
+  "requested_model": "gemini-3.8-flash",
+  "timestamp": "2026-11-29T15:27:33.390853Z",
+  "input_summary": "Base INR 583621.01, Deduction INR 0.0, Adjusted INR 583621.01",
+  "raw_model_response": "### 1. Executive Summary\n- **Workflow Mode:** AI_ONLY_DEMO\n- **Damage Assessment Status:** GEMINI_LIVE\n- **Valuation Status:** AI_ESTIMATED_PROVISIONAL\n- **Raw YOLO Detections Count:** 1\n- **Total AI Estimated Deduction (INR):** \u20b90.0\n- **Total Repair Cost Range (INR):** \u20b90.0 to \u20b91,500.0\n\n---\n\n### 2. Original CatBoost Base Valuation (immutable)\n- **Original CatBoost Base Price (INR):** \u20b9583,621.01\n\n---\n\n### 3. YOLO Damage Detections & Gemini Assessment\n- **Assessed Defects:**\n  - **Damage ID:** `042f47a9-0217-453f-b759-ab247c718e39`\n  - **Damage Category:** Dent\n  - **Estimated Severity:** Mino",
+  "parsed_response": {
+    "markdown_length": 1487
+  },
+  "validation_result": "PASSED",
+  "api_status": "GEMINI_LIVE",
+  "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.5-flash-lite'."
+}

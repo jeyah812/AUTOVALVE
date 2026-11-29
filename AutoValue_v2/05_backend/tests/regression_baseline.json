@@ -1,0 +1,178 @@
+{
+  "metadata": {
+    "model_identifier": "catboost_price_model_v1_0191ad31",
+    "description": "AutoValue v2 Phase 6B Regression Benchmark Baseline",
+    "tolerance_inr": 0.01,
+    "tolerance_log": 1e-05
+  },
+  "benchmarks": [
+    {
+      "id": "BENCH-01",
+      "name": "Maruti Swift VXI (2018)",
+      "specification": {
+        "brand": "Maruti",
+        "model": "Swift",
+        "vehicle_age": 6,
+        "km_driven": 45000,
+        "seller_type": "Individual",
+        "fuel_type": "Petrol",
+        "transmission_type": "Manual",
+        "mileage": 21.21,
+        "engine": 1197.0,
+        "max_power": 81.8,
+        "seats": 5.0
+      },
+      "expected_base_price": 442185.66,
+      "expected_log_prediction": 12.999487,
+      "is_out_of_vocabulary": false,
+      "currency": "INR"
+    },
+    {
+      "id": "BENCH-02",
+      "name": "Maruti Alto 800 (2017)",
+      "specification": {
+        "brand": "Maruti",
+        "model": "Alto",
+        "vehicle_age": 7,
+        "km_driven": 50000,
+        "seller_type": "Individual",
+        "fuel_type": "Petrol",
+        "transmission_type": "Manual",
+        "mileage": 22.74,
+        "engine": 796.0,
+        "max_power": 47.3,
+        "seats": 5.0
+      },
+      "expected_base_price": 227248.96,
+      "expected_log_prediction": 12.333806,
+      "is_out_of_vocabulary": false,
+      "currency": "INR"
+    },
+    {
+      "id": "BENCH-03",
+      "name": "Hyundai i20 Asta (2020)",
+      "specification": {
+        "brand": "Hyundai",
+        "model": "i20",
+        "vehicle_age": 4,
+        "km_driven": 25000,
+        "seller_type": "Individual",
+        "fuel_type": "Diesel",
+        "transmission_type": "Manual",
+        "mileage": 22.54,
+        "engine": 1493.0,
+        "max_power": 98.63,
+        "seats": 5.0
+      },
+      "expected_base_price": 739683.17,
+      "expected_log_prediction": 13.513979,
+      "is_out_of_vocabulary": false,
+      "currency": "INR"
+    },
+    {
+      "id": "BENCH-04",
+      "name": "Honda City V (2019)",
+      "specification": {
+        "brand": "Honda",
+        "model": "City",
+        "vehicle_age": 5,
+        "km_driven": 35000,
+        "seller_type": "Individual",
+        "fuel_type": "Petrol",
+        "transmission_type": "Manual",
+        "mileage": 17.8,
+        "engine": 1497.0,
+        "max_power": 117.3,
+        "seats": 5.0
+      },
+      "expected_base_price": 746020.99,
+      "expected_log_prediction": 13.52251,
+      "is_out_of_vocabulary": false,
+      "currency": "INR"
+    },
+    {
+      "id": "BENCH-05",
+      "name": "Hyundai Creta SX (2020)",
+      "specification": {
+        "brand": "Hyundai",
+        "model": "Creta",
+        "vehicle_age": 4,
+        "km_driven": 30000,
+        "seller_type": "Individual",
+        "fuel_type": "Diesel",
+        "transmission_type": "Automatic",
+        "mileage": 17.0,
+        "engine": 1493.0,
+        "max_power": 113.4,
+        "seats": 5.0
+      },
+      "expected_base_price": 1147946.38,
+      "expected_log_prediction": 13.953486,
+      "is_out_of_vocabulary": false,
+      "currency": "INR"
+    },
+    {
+      "id": "BENCH-06",
+      "name": "Toyota Innova 2.5 GX (2016)",
+      "specification": {
+        "brand": "Toyota",
+        "model": "Innova",
+        "vehicle_age": 8,
+        "km_driven": 120000,
+        "seller_type": "Individual",
+        "fuel_type": "Diesel",
+        "transmission_type": "Manual",
+        "mileage": 12.99,
+        "engine": 2494.0,
+        "max_power": 100.6,
+        "seats": 7.0
+      },
+      "expected_base_price": 818263.36,
+      "expected_log_prediction": 13.614941,
+      "is_out_of_vocabulary": false,
+      "currency": "INR"
+    },
+    {
+      "id": "BENCH-07",
+      "name": "Toyota Fortuner 4x2 AT (2019)",
+      "specification": {
+        "brand": "Toyota",
+        "model": "Fortuner",
+        "vehicle_age": 5,
+        "km_driven": 60000,
+        "seller_type": "Dealer",
+        "fuel_type": "Diesel",
+        "transmission_type": "Automatic",
+        "mileage": 14.24,
+        "engine": 2755.0,
+        "max_power": 174.5,
+        "seats": 7.0
+      },
+      "expected_base_price": 2471968.3,
+      "expected_log_prediction": 14.720526,
+      "is_out_of_vocabulary": false,
+      "currency": "INR"
+    },
+    {
+      "id": "BENCH-08",
+      "name": "BMW 3 Series 320d (2018)",
+      "specification": {
+        "brand": "BMW",
+        "model": "3 Series",
+        "vehicle_age": 6,
+        "km_driven": 40000,
+        "seller_type": "Dealer",
+        "fuel_type": "Diesel",
+        "transmission_type": "Automatic",
+        "mileage": 19.59,
+        "engine": 1995.0,
+        "max_power": 187.7,
+        "seats": 5.0
+      },
+      "expected_base_price": 2321646.8,
+      "expected_log_prediction": 14.657788,
+      "is_out_of_vocabulary": true,
+      "currency": "INR"
+    }
+  ]
+}

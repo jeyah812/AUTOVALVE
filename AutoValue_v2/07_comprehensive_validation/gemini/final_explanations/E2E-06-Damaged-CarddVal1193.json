@@ -1,0 +1,14 @@
+{
+  "test_case_id": "E2E-06-Damaged-CarddVal1193",
+  "model_id": "gemini-3.5-flash-lite",
+  "requested_model": "gemini-3.8-flash",
+  "timestamp": "2026-11-29T15:30:30.856047Z",
+  "input_summary": "Base INR 697804.73, Deduction INR 12000.0, Adjusted INR 685804.73",
+  "raw_model_response": "### 1. Executive Summary\n* **Workflow Mode:** AI_ONLY_DEMO\n* **Damage Assessment Status:** GEMINI_LIVE\n* **Valuation Status:** AI_ESTIMATED_PROVISIONAL\n* **Raw YOLO Detections Count:** 2\n* **Total AI-Estimated Deduction:** \u20b912,000.00\n* **Total Repair Cost Range:** \u20b97,500.00 \u2013 \u20b918,000.00\n\n---\n\n### 2. Original CatBoost Base Valuation (immutable)\n* **Original CatBoost Base Price:** \u20b9697,804.73\n\n---\n\n### 3. YOLO Damage Detections & Gemini Assessment\n* **Total Detections:** 2\n* **Assessed Defects:**\n  1. **Damage ID:** `3137ab4d-d66b-4da5-b3f6-448d408247df`\n     * **Category:** scratch\n     * **Sev",
+  "parsed_response": {
+    "markdown_length": 1975
+  },
+  "validation_result": "PASSED",
+  "api_status": "GEMINI_LIVE",
+  "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.5-flash-lite'."
+}

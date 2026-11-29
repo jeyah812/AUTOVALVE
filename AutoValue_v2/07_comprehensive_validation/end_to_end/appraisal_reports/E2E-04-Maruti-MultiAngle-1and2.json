@@ -1,0 +1,210 @@
+{
+  "appraisal_id": "5749169f-5c64-4e7a-9fb8-b92772187f6c",
+  "session_id": "d722ba20-a5b3-41b5-8dd9-1112e72f4c8c",
+  "workflow_mode": "AI_ONLY_DEMO",
+  "created_at": "2026-11-29T15:28:49.572452Z",
+  "tier1_pricing": {
+    "predicted_base_price": 741841.13,
+    "currency": "INR",
+    "model_identifier": "catboost_price_model_v1_0191ad31",
+    "prediction_status": "SUCCESS",
+    "confidence_interval_lower_bound": null,
+    "confidence_interval_upper_bound": null,
+    "confidence_interval_status": "PENDING_EMPIRICAL_CALIBRATION",
+    "is_out_of_vocabulary": false,
+    "out_of_vocabulary_warning": null,
+    "features_used": {
+      "brand": "Maruti",
+      "model": "Baleno",
+      "vehicle_age": 4,
+      "km_driven": 33000,
+      "seller_type": "Individual",
+      "fuel_type": "Petrol",
+      "transmission_type": "Manual",
+      "mileage": null,
+      "engine": null,
+      "max_power": null,
+      "seats": null
+    },
+    "inference_time_ms": 11.85,
+    "log_prediction": 13.516892
+  },
+  "perception_available": true,
+  "cardd_model_identifier": "cardd-yolo11s:sha256:dacbca41954fb5d836a3a975fd0fd8bc4b5f8df75b7ce5315359ea74936ddeca",
+  "detection_batch": {
+    "status": "CANDIDATE_DEFECTS_DETECTED",
+    "image_results": [
+      {
+        "image_id": "71989194-b932-4d31-8512-c3ee7bb659ab",
+        "image_reference": "sample_car_view1.jpg",
+        "vehicle_view": "front",
+        "model_identifier": "cardd-yolo11s:sha256:dacbca41954fb5d836a3a975fd0fd8bc4b5f8df75b7ce5315359ea74936ddeca",
+        "inference_time_ms": 189.3976000001203,
+        "detection_count": 1
+      },
+      {
+        "image_id": "26e26468-c289-4db9-ac09-271023a38fb5",
+        "image_reference": "sample_car_view2.jpg",
+        "vehicle_view": "side_left",
+        "model_identifier": "cardd-yolo11s:sha256:dacbca41954fb5d836a3a975fd0fd8bc4b5f8df75b7ce5315359ea74936ddeca",
+        "inference_time_ms": 149.42670000027647,
+        "detection_count": 1
+      }
+    ],
+    "detections": [
+      {
+        "bbox_xyxy": [
+          0.27251720428466797,
+          0.30052220821380615,
+          0.9531592726707458,
+          0.8547285199165344
+        ],
+        "detection_id": "8d792221-1401-4604-8424-aae3a3b00266",
+        "image_id": "71989194-b932-4d31-8512-c3ee7bb659ab",
+        "image_reference": "sample_car_view1.jpg",
+        "vehicle_view": "front",
+        "damage_class": "dent",
+        "confidence": 0.27381041646003723,
+        "model_identifier": "cardd-yolo11s:sha256:dacbca41954fb5d836a3a975fd0fd8bc4b5f8df75b7ce5315359ea74936ddeca",
+        "detected_at": "2026-11-29T15:28:18.878471Z",
+        "review_status": "PENDING_REVIEW"
+      },
+      {
+        "bbox_xyxy": [
+          0.15092802047729492,
+          0.45661962032318115,
+          0.8522361516952515,
+          0.7196958661079407
+        ],
+        "detection_id": "99422a4f-2c1d-4aea-8d58-4ccd2dca7d77",
+        "image_id": "26e26468-c289-4db9-ac09-271023a38fb5",
+        "image_reference": "sample_car_view2.jpg",
+        "vehicle_view": "side_left",
+        "damage_class": "dent",
+        "confidence": 0.3659081757068634,
+        "model_identifier": "cardd-yolo11s:sha256:dacbca41954fb5d836a3a975fd0fd8bc4b5f8df75b7ce5315359ea74936ddeca",
+        "detected_at": "2026-11-29T15:28:19.030666Z",
+        "review_status": "PENDING_REVIEW"
+      }
+    ],
+    "interpretation_note": "Detections are unreviewed candidates. Zero detections do not establish that a vehicle is undamaged."
+  },
+  "uploaded_images": [
+    {
+      "image_id": "71989194-b932-4d31-8512-c3ee7bb659ab",
+      "file_name": "sample_car_view1.jpg",
+      "mime_type": "image/jpeg",
+      "width": 300,
+      "height": 300,
+      "vehicle_view": "front",
+      "sha256_hash": "b0916e0d560592b276838a1ebd06651f7dbe99800d9a6c62a2a81425544fba46",
+      "image_url": "/api/ai-demo/appraisals/d722ba20-a5b3-41b5-8dd9-1112e72f4c8c/images/71989194-b932-4d31-8512-c3ee7bb659ab"
+    },
+    {
+      "image_id": "26e26468-c289-4db9-ac09-271023a38fb5",
+      "file_name": "sample_car_view2.jpg",
+      "mime_type": "image/jpeg",
+      "width": 300,
+      "height": 300,
+      "vehicle_view": "side_left",
+      "sha256_hash": "adf4a8c42d625850147ce5ee7745338715648bd4420b2bcca8ff96d9e4fc2f7f",
+      "image_url": "/api/ai-demo/appraisals/d722ba20-a5b3-41b5-8dd9-1112e72f4c8c/images/26e26468-c289-4db9-ac09-271023a38fb5"
+    }
+  ],
+  "duplicate_image_notices": [],
+  "preliminary_explanation": {
+    "status": "GEMINI_LIVE",
+    "requested_model": "gemini-3.8-flash",
+    "model_used": "gemini-3.6-flash",
+    "markdown": "# AutoValue India \u2014 Preliminary Appraisal Overview\n\n### Vehicle Summary\n* **Make & Model:** Maruti Baleno\n* **Age:** 4 years\n* **Distance Driven:** 33,000 km\n* **Fuel Type:** Petrol\n* **Transmission:** Manual\n* **Seller Type:** Individual\n\n---\n\n### Baseline Market Valuation (CatBoost Model)\n* **Immutable Base Price:** **\u20b97,41,841.13 INR**  \n*(Note: This represents the baseline market value derived from vehicle specifications prior to applying defect-based cost deductions or localized repair adjustments.)*\n\n---\n\n### Unconfirmed Visual Defects Summary (YOLO Detections)\nThe computer vision perception pipeline identified candidate defects across the following vehicle angles:\n\n1. **Front View**\n   * **Defect Class:** Dent\n   * **Detection Confidence:** 27.38%\n   * **ID:** `8d792221-1401-4604-8424-aae3a3b00266`\n\n2. **Side Left View**\n   * **Defect Class:** Dent\n   * **Detection Confidence:** 36.59%\n   * **ID:** `99422a4f-2c1d-4aea-8d58-4ccd2dca7d77`\n\n---\n\n> **Status Notice:** Detailed repair-cost modeling and final valuation adjustments are currently pending. No itemized repair costs or hidden structural damages have been inferred or applied at this stage.",
+    "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.6-flash'.",
+    "raw_response_excerpt": "# AutoValue India \u2014 Preliminary Appraisal Overview\n\n### Vehicle Summary\n* **Make & Model:** Maruti Baleno\n* **Age:** 4 years\n* **Distance Driven:** 33,000 km\n* **Fuel Type:** Petrol\n* **Transmission:** Manual\n* **Seller Type:** Individual\n\n---\n\n### Baseline Market Valuation (CatBoost Model)\n* **Immutable Base Price:** **\u20b97,41,841.13 INR**  \n*(Note: This represents the baseline market value derived",
+    "generated_at": "2026-11-29T15:28:25.011200Z"
+  },
+  "damage_assessment": {
+    "status": "GEMINI_LIVE",
+    "requested_model": "gemini-3.8-flash",
+    "model_used": "gemini-3.6-flash",
+    "assessments": [
+      {
+        "damage_id": "8d792221-1401-4604-8424-aae3a3b00266",
+        "damage_category": "dent",
+        "estimated_severity": "minor",
+        "visual_observations": "Bounding box covers the front bonnet panel. Dark paint finish displays ambient reflections without clear physical distortion or creasing.",
+        "estimated_repair_cost_min": 0.0,
+        "estimated_repair_cost_max": 2500.0,
+        "suggested_deduction": 0.0,
+        "uncertainty": "Low detection confidence (0.27) combined with surface specular reflections makes dent confirmation uncertain.",
+        "explanation": "No distinct structural dent is visually confirmed; lighting reflections on the hood panel likely triggered the low-confidence YOLO flag.",
+        "is_duplicate": false,
+        "duplicate_of_damage_id": null,
+        "deduction_counted": true,
+        "applied_deduction": 0.0,
+        "source_image_id": "71989194-b932-4d31-8512-c3ee7bb659ab",
+        "source_vehicle_view": "front",
+        "yolo_confidence": 0.27381041646003723,
+        "bbox_xyxy": [
+          0.27251720428466797,
+          0.30052220821380615,
+          0.9531592726707458,
+          0.8547285199165344
+        ]
+      },
+      {
+        "damage_id": "99422a4f-2c1d-4aea-8d58-4ccd2dca7d77",
+        "damage_category": "dent",
+        "estimated_severity": "minor",
+        "visual_observations": "Front fascia and hood display clean gloss paint with minor lighting gradients; no visual panel deformation present.",
+        "estimated_repair_cost_min": 0.0,
+        "estimated_repair_cost_max": 2500.0,
+        "suggested_deduction": 0.0,
+        "uncertainty": "Low detection confidence (0.37) and metadata mismatch (image shows front view while labeled as side_left).",
+        "explanation": "Surface reflections on the front hood panel appear normal with no unambiguous physical denting visible.",
+        "is_duplicate": false,
+        "duplicate_of_damage_id": null,
+        "deduction_counted": true,
+        "applied_deduction": 0.0,
+        "source_image_id": "26e26468-c289-4db9-ac09-271023a38fb5",
+        "source_vehicle_view": "side_left",
+        "yolo_confidence": 0.3659081757068634,
+        "bbox_xyxy": [
+          0.15092802047729492,
+          0.45661962032318115,
+          0.8522361516952515,
+          0.7196958661079407
+        ]
+      }
+    ],
+    "raw_response_excerpt": "{\n  \"assessments\": [\n    {\n      \"damage_id\": \"8d792221-1401-4604-8424-aae3a3b00266\",\n      \"damage_category\": \"dent\",\n      \"estimated_severity\": \"minor\",\n      \"visual_observations\": \"Bounding box covers the front bonnet panel. Dark paint finish displays ambient reflections without clear physical distortion or creasing.\",\n      \"estimated_repair_cost_min\": 0,\n      \"estimated_repair_cost_max\": 2500,\n      \"suggested_deduction\": 0,\n      \"uncertainty\": \"Low detection confidence (0.27) combined with surface specular reflections makes dent confirmation uncertain.\",\n      \"explanation\": \"No distinct structural dent is visually confirmed; lighting reflections on the hood panel likely triggered the low-confidence YOLO flag.\"\n    },\n    {\n      \"damage_id\": \"99422a4f-2c1d-4aea-8d58-4ccd2dca7d77",
+    "parsed_valid": true,
+    "validation_warnings": [],
+    "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.6-flash'.",
+    "generated_at": "2026-11-29T15:28:40.353211Z"
+  },
+  "provisional_valuation": {
+    "status": "AI_ESTIMATED_PROVISIONAL",
+    "currency": "INR",
+    "predicted_base_price_inr": 741841.13,
+    "total_ai_estimated_deduction_inr": 0.0,
+    "provisional_adjusted_value_inr": 741841.13,
+    "total_repair_cost_min_inr": 0.0,
+    "total_repair_cost_max_inr": 5000.0,
+    "deduction_count_applied": 2,
+    "duplicate_suppressed_count": 0,
+    "excessive_deduction_capped": false,
+    "validation_notes": [],
+    "workshop_catalog_status": "SEPARATE_UNVERIFIED_CATALOG_NOT_USED",
+    "disclaimer": "AI_ESTIMATED_PROVISIONAL: Repair costs and deductions are AI-estimated from visible damage cues only. They do not represent certified workshop repair quotations, do not detect hidden structural/mechanical damage, and are not a guaranteed resale market price. Unverified workshop catalog values are excluded."
+  },
+  "final_explanation": {
+    "status": "GEMINI_LIVE",
+    "requested_model": "gemini-3.8-flash",
+    "model_used": "gemini-3.6-flash",
+    "markdown": "# Vehicle Appraisal Report\n\n**Workflow Mode:** AI_ONLY_DEMO  \n**Valuation Status:** AI_ESTIMATED_PROVISIONAL  \n\n---\n\n### 1. Executive Summary\n\nThis vehicle appraisal report presents the valuation results generated under the **AI_ONLY_DEMO** workflow mode. The appraisal integrates an automated baseline market price with computer vision damage detection (**YOLO**) and multi-modal assessment (**Gemini Live**).\n\n* **Original Base Price:** \u20b97,41,841.13 INR\n* **Total AI Estimated Deduction:** \u20b90.00 INR\n* **Provisional Adjusted Value:** \u20b97,41,841.13 INR\n* **Detected Potential Defects:** 2 raw detections\n\n---\n\n### 2. Original CatBoost Base Valuation (immutable)\n\nThe baseline valuation established by the CatBoost machine learning model reflects the unadjusted market value of the vehicle prior to visual condition assessments.\n\n* **Original CatBoost Base Price:** **\u20b97,41,841.13 INR** *(Immutable)*\n\n---\n\n### 3. YOLO Damage Detections & Gemini Assessment\n\n* **Damage Assessment Status:** `GEMINI_LIVE`\n* **Raw YOLO Detections Count:** 2\n\n#### Assessed Defects Breakdown\n\n1. **Defect ID:** `8d792221-1401-4604-8424-aae3a3b00266`\n   * **Category:** Dent\n   * **Severity:** Minor\n   * **Estimated Repair Cost Range:** \u20b90.00 to \u20b92,500.00 INR\n   * **Applied Deduction:** \u20b90.00 INR\n   * **Uncertainty Note:** Low detection confidence (0.27) combined with surface specular reflections makes dent confirmation uncertain.\n\n2. **Defect ID:** `99422a4f-2c1d-4aea-8d58-4ccd2dca7d77`\n   * **Category:** Dent\n   * **Severity:** Minor\n   * **Estimated Repair Cost Range:** \u20b90.00 to \u20b92,500.00 INR\n   * **Applied Deduction:** \u20b90.00 INR\n   * **Uncertainty Note:** Low detection confidence (0.37) and metadata mismatch (image shows front view while labeled as side_left).\n\n---\n\n### 4. Estimated Repair Cost Range & Applied Deduction\n\nBased on visual assessments, an overall estimated repair cost range is identified; however, due to high detection uncertainty and low confidence scores, no deduction was applied to the base value.\n\n* **Total Estimated Repair Cost (Minimum):** \u20b90.00 INR\n* **Total Estimated Repair Cost (Maximum):** \u20b95,000.00 INR\n* **Total AI Estimated Deduction Applied:** **\u20b90.00 INR**\n\n---\n\n### 5. Provisional Adjusted Value & Disclaimers\n\n#### Valuation Result\n\n* **Provisional Adjusted Value:** **\u20b97,41,841.13 INR**\n* **Valuation Status Label:** `AI_ESTIMATED_PROVISIONAL`\n\n---\n\n#### Important Disclaimers\n\n> **AI_ESTIMATED_PROVISIONAL:** Repair costs and deductions are AI-estimated from visible damage cues only. They do not represent certified workshop repair quotations, do not detect hidden structural/mechanical damage, and are not a guaranteed resale market price. Unverified workshop catalog values are excluded.",
+    "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.6-flash'.",
+    "raw_response_excerpt": "# Vehicle Appraisal Report\n\n**Workflow Mode:** AI_ONLY_DEMO  \n**Valuation Status:** AI_ESTIMATED_PROVISIONAL  \n\n---\n\n### 1. Executive Summary\n\nThis vehicle appraisal report presents the valuation results generated under the **AI_ONLY_DEMO** workflow mode. The appraisal integrates an automated baseline market price with computer vision damage detection (**YOLO**) and multi-modal assessment (**Gemini Live**).\n\n* **Original Base Price:** \u20b97,41,841.13 INR\n* **Total AI Estimated Deduction:** \u20b90.00 INR\n* **Provisional Adjusted Value:** \u20b97,41,841.13 INR\n* **Detected Potential Defects:** 2 raw detecti",
+    "generated_at": "2026-11-29T15:28:49.572452Z"
+  },
+  "human_review_required": false,
+  "legacy_governance_untouched": true
+}

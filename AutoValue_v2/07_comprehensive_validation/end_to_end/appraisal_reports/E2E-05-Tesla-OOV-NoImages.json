@@ -1,0 +1,83 @@
+{
+  "appraisal_id": "9384dc2c-7dc3-4cb1-9d14-87a6b5c05133",
+  "session_id": "61033fdc-7fe7-4d60-a48b-a4f6ba49b3b8",
+  "workflow_mode": "AI_ONLY_DEMO",
+  "created_at": "2026-11-29T15:29:13.234411Z",
+  "tier1_pricing": {
+    "predicted_base_price": 975921.33,
+    "currency": "INR",
+    "model_identifier": "catboost_price_model_v1_0191ad31",
+    "prediction_status": "SUCCESS",
+    "confidence_interval_lower_bound": null,
+    "confidence_interval_upper_bound": null,
+    "confidence_interval_status": "PENDING_EMPIRICAL_CALIBRATION",
+    "is_out_of_vocabulary": true,
+    "out_of_vocabulary_warning": "Out-of-vocabulary specification: brand 'Tesla', model 'Model 3' was not seen in the training dataset. OneHotEncoder will treat unseen categories as all-zeros; valuation relies primarily on numeric powertrain features.",
+    "features_used": {
+      "brand": "Tesla",
+      "model": "Model 3",
+      "vehicle_age": 2,
+      "km_driven": 14000,
+      "seller_type": "Individual",
+      "fuel_type": "Electric",
+      "transmission_type": "Automatic",
+      "mileage": null,
+      "engine": null,
+      "max_power": null,
+      "seats": null
+    },
+    "inference_time_ms": 13.19,
+    "log_prediction": 13.791138
+  },
+  "perception_available": true,
+  "cardd_model_identifier": "cardd-yolo11s:sha256:dacbca41954fb5d836a3a975fd0fd8bc4b5f8df75b7ce5315359ea74936ddeca",
+  "detection_batch": null,
+  "uploaded_images": [],
+  "duplicate_image_notices": [],
+  "preliminary_explanation": {
+    "status": "GEMINI_LIVE",
+    "requested_model": "gemini-3.8-flash",
+    "model_used": "gemini-3.5-flash-lite",
+    "markdown": "# AutoValue India - Preliminary Damage & Valuation Overview\n\n**Vehicle:** 2-year-old Tesla Model 3 (Electric, Automatic, 14,000 km driven, Individual seller)  \n**Workflow Mode:** AI_ONLY_DEMO  \n\n---\n\n### **1. Immutable Base Valuation**\n* **CatBoost INR Base Price:** `\u20b99,75,921.33` *(Note: Vehicle is flagged as out-of-vocabulary for standard market baselines)*\n\n### **2. Raw Perception & YOLO Detections**\n* **Detection Status:** Perception data unavailable / Zero raw detections recorded.\n* **Summary:** No surface damage components or structural anomalies were identified in the current perception batch.\n\n---\n*Disclaimer: This is a preliminary overview generated prior to repair-cost modeling. Hidden or internal damages are currently unknown and unquantified.*",
+    "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.5-flash-lite'.",
+    "raw_response_excerpt": "# AutoValue India - Preliminary Damage & Valuation Overview\n\n**Vehicle:** 2-year-old Tesla Model 3 (Electric, Automatic, 14,000 km driven, Individual seller)  \n**Workflow Mode:** AI_ONLY_DEMO  \n\n---\n\n### **1. Immutable Base Valuation**\n* **CatBoost INR Base Price:** `\u20b99,75,921.33` *(Note: Vehicle is flagged as out-of-vocabulary for standard market baselines)*\n\n### **2. Raw Perception & YOLO Detect",
+    "generated_at": "2026-11-29T15:29:01.493475Z"
+  },
+  "damage_assessment": {
+    "status": "FALLBACK_DETERMINISTIC",
+    "requested_model": "gemini-3.8-flash",
+    "model_used": null,
+    "assessments": [],
+    "raw_response_excerpt": null,
+    "parsed_valid": true,
+    "validation_warnings": [],
+    "notice": "No vehicle images were uploaded; AI visual damage assessment skipped without inventing defects.",
+    "generated_at": "2026-11-29T15:29:01.493475Z"
+  },
+  "provisional_valuation": {
+    "status": "AI_ESTIMATED_PROVISIONAL",
+    "currency": "INR",
+    "predicted_base_price_inr": 975921.33,
+    "total_ai_estimated_deduction_inr": 0.0,
+    "provisional_adjusted_value_inr": 975921.33,
+    "total_repair_cost_min_inr": 0.0,
+    "total_repair_cost_max_inr": 0.0,
+    "deduction_count_applied": 0,
+    "duplicate_suppressed_count": 0,
+    "excessive_deduction_capped": false,
+    "validation_notes": [],
+    "workshop_catalog_status": "SEPARATE_UNVERIFIED_CATALOG_NOT_USED",
+    "disclaimer": "AI_ESTIMATED_PROVISIONAL: Repair costs and deductions are AI-estimated from visible damage cues only. They do not represent certified workshop repair quotations, do not detect hidden structural/mechanical damage, and are not a guaranteed resale market price. Unverified workshop catalog values are excluded."
+  },
+  "final_explanation": {
+    "status": "GEMINI_LIVE",
+    "requested_model": "gemini-3.8-flash",
+    "model_used": "gemini-3.5-flash-lite",
+    "markdown": "### 1. Executive Summary\n\n* **Workflow Mode:** AI_ONLY_DEMO\n* **Valuation Status:** AI_ESTIMATED_PROVISIONAL\n* **Damage Assessment Status:** FALLBACK_DETERMINISTIC\n* **Raw YOLO Detections Count:** 0\n* **Assessed Defects:** None\n\n---\n\n### 2. Original CatBoost Base Valuation (immutable)\n\n* **Original CatBoost Base Price:** \u20b99,75,921.33\n\n---\n\n### 3. YOLO Damage Detections & Gemini Assessment\n\n* **Raw YOLO Detections Count:** 0\n* **Assessed Defects:** None\n* **Assessment Status:** FALLBACK_DETERMINISTIC\n\n---\n\n### 4. Estimated Repair Cost Range & Applied Deduction\n\n* **Total Repair Cost Min:** \u20b90.0\n* **Total Repair Cost Max:** \u20b90.0\n* **Total AI Estimated Deduction:** \u20b90.0\n\n---\n\n### 5. Provisional Adjusted Value & Disclaimers\n\n* **Provisional Adjusted Value:** \u20b99,75,921.33 (AI_ESTIMATED_PROVISIONAL)\n\n**Disclaimer:**\nAI_ESTIMATED_PROVISIONAL: Repair costs and deductions are AI-estimated from visible damage cues only. They do not represent certified workshop repair quotations, do not detect hidden structural/mechanical damage, and are not a guaranteed resale market price. Unverified workshop catalog values are excluded.",
+    "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.5-flash-lite'.",
+    "raw_response_excerpt": "### 1. Executive Summary\n\n* **Workflow Mode:** AI_ONLY_DEMO\n* **Valuation Status:** AI_ESTIMATED_PROVISIONAL\n* **Damage Assessment Status:** FALLBACK_DETERMINISTIC\n* **Raw YOLO Detections Count:** 0\n* **Assessed Defects:** None\n\n---\n\n### 2. Original CatBoost Base Valuation (immutable)\n\n* **Original CatBoost Base Price:** \u20b99,75,921.33\n\n---\n\n### 3. YOLO Damage Detections & Gemini Assessment\n\n* **Raw YOLO Detections Count:** 0\n* **Assessed Defects:** None\n* **Assessment Status:** FALLBACK_DETERMINISTIC\n\n---\n\n### 4. Estimated Repair Cost Range & Applied Deduction\n\n* **Total Repair Cost Min:** \u20b90.0",
+    "generated_at": "2026-11-29T15:29:13.234411Z"
+  },
+  "human_review_required": false,
+  "legacy_governance_untouched": true
+}

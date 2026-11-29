@@ -1,0 +1,151 @@
+{
+  "appraisal_id": "63fcb292-a7d5-4d0c-9432-ca61b3a5340f",
+  "session_id": "70095e46-3162-43c7-9f6e-fe9c1880e95e",
+  "workflow_mode": "AI_ONLY_DEMO",
+  "created_at": "2026-11-29T15:27:33.390853Z",
+  "tier1_pricing": {
+    "predicted_base_price": 583621.01,
+    "currency": "INR",
+    "model_identifier": "catboost_price_model_v1_0191ad31",
+    "prediction_status": "SUCCESS",
+    "confidence_interval_lower_bound": null,
+    "confidence_interval_upper_bound": null,
+    "confidence_interval_status": "PENDING_EMPIRICAL_CALIBRATION",
+    "is_out_of_vocabulary": false,
+    "out_of_vocabulary_warning": null,
+    "features_used": {
+      "brand": "Maruti",
+      "model": "Swift",
+      "vehicle_age": 5,
+      "km_driven": 42000,
+      "seller_type": "Individual",
+      "fuel_type": "Petrol",
+      "transmission_type": "Manual",
+      "mileage": null,
+      "engine": null,
+      "max_power": null,
+      "seats": null
+    },
+    "inference_time_ms": 58.53,
+    "log_prediction": 13.277009
+  },
+  "perception_available": true,
+  "cardd_model_identifier": "cardd-yolo11s:sha256:dacbca41954fb5d836a3a975fd0fd8bc4b5f8df75b7ce5315359ea74936ddeca",
+  "detection_batch": {
+    "status": "CANDIDATE_DEFECTS_DETECTED",
+    "image_results": [
+      {
+        "image_id": "ea4fce86-2eba-4f63-bbee-2e8722f654b1",
+        "image_reference": "sample_car_view1.jpg",
+        "vehicle_view": "front",
+        "model_identifier": "cardd-yolo11s:sha256:dacbca41954fb5d836a3a975fd0fd8bc4b5f8df75b7ce5315359ea74936ddeca",
+        "inference_time_ms": 4416.300399999727,
+        "detection_count": 1
+      }
+    ],
+    "detections": [
+      {
+        "bbox_xyxy": [
+          0.27251720428466797,
+          0.30052220821380615,
+          0.9531592726707458,
+          0.8547285199165344
+        ],
+        "detection_id": "042f47a9-0217-453f-b759-ab247c718e39",
+        "image_id": "ea4fce86-2eba-4f63-bbee-2e8722f654b1",
+        "image_reference": "sample_car_view1.jpg",
+        "vehicle_view": "front",
+        "damage_class": "dent",
+        "confidence": 0.27381041646003723,
+        "model_identifier": "cardd-yolo11s:sha256:dacbca41954fb5d836a3a975fd0fd8bc4b5f8df75b7ce5315359ea74936ddeca",
+        "detected_at": "2026-11-29T15:26:39.088421Z",
+        "review_status": "PENDING_REVIEW"
+      }
+    ],
+    "interpretation_note": "Detections are unreviewed candidates. Zero detections do not establish that a vehicle is undamaged."
+  },
+  "uploaded_images": [
+    {
+      "image_id": "ea4fce86-2eba-4f63-bbee-2e8722f654b1",
+      "file_name": "sample_car_view1.jpg",
+      "mime_type": "image/jpeg",
+      "width": 300,
+      "height": 300,
+      "vehicle_view": "front",
+      "sha256_hash": "b0916e0d560592b276838a1ebd06651f7dbe99800d9a6c62a2a81425544fba46",
+      "image_url": "/api/ai-demo/appraisals/70095e46-3162-43c7-9f6e-fe9c1880e95e/images/ea4fce86-2eba-4f63-bbee-2e8722f654b1"
+    }
+  ],
+  "duplicate_image_notices": [],
+  "preliminary_explanation": {
+    "status": "GEMINI_LIVE",
+    "requested_model": "gemini-3.8-flash",
+    "model_used": "gemini-3.6-flash",
+    "markdown": "# AutoValue India \u2014 Preliminary Appraisal Overview\n\n### Vehicle Details\n* **Vehicle:** Maruti Swift\n* **Fuel Type:** Petrol\n* **Transmission:** Manual\n* **Vehicle Age:** 5 years\n* **Odometer:** 42,000 km\n* **Seller Type:** Individual\n\n---\n\n### Base Valuation\n* **CatBoost INR Base Price:** **\u20b95,83,621.01**  \n  *(Note: This is an immutable base value calculated prior to physical condition/damage adjustments.)*\n\n---\n\n### Visual Damage Summary (Raw YOLO Detections)\nThe computer vision detection pipeline identified the following candidate defect:\n\n* **Damage Type:** Dent\n* **Vehicle View:** Front\n* **Detection Confidence:** 27.38%\n\n---\n\n> **Status Notice:** Preliminary visual findings summarized above. Detailed repair-cost modeling and final valuation adjustments are currently pending. No cost deductions or unverified hidden damage assumptions have been applied at this stage.",
+    "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.6-flash'.",
+    "raw_response_excerpt": "# AutoValue India \u2014 Preliminary Appraisal Overview\n\n### Vehicle Details\n* **Vehicle:** Maruti Swift\n* **Fuel Type:** Petrol\n* **Transmission:** Manual\n* **Vehicle Age:** 5 years\n* **Odometer:** 42,000 km\n* **Seller Type:** Individual\n\n---\n\n### Base Valuation\n* **CatBoost INR Base Price:** **\u20b95,83,621.01**  \n  *(Note: This is an immutable base value calculated prior to physical condition/damage adj",
+    "generated_at": "2026-11-29T15:26:53.183220Z"
+  },
+  "damage_assessment": {
+    "status": "GEMINI_LIVE",
+    "requested_model": "gemini-3.8-flash",
+    "model_used": "gemini-3.5-flash-lite",
+    "assessments": [
+      {
+        "damage_id": "042f47a9-0217-453f-b759-ab247c718e39",
+        "damage_category": "dent",
+        "estimated_severity": "minor",
+        "visual_observations": "The front bumper and hood area appear generally clean with no pronounced surface deformation visible in the low-resolution image.",
+        "estimated_repair_cost_min": 0.0,
+        "estimated_repair_cost_max": 1500.0,
+        "suggested_deduction": 0.0,
+        "uncertainty": "YOLO confidence is low (0.2738) and the image resolution is limited (300x300), making fine surface details hard to verify.",
+        "explanation": "No significant physical dent or major structural distortion is clearly discernible on the front fascia; provisional cost estimation reflects potential minor touch-ups or false positive consideration.",
+        "is_duplicate": false,
+        "duplicate_of_damage_id": null,
+        "deduction_counted": true,
+        "applied_deduction": 0.0,
+        "source_image_id": "ea4fce86-2eba-4f63-bbee-2e8722f654b1",
+        "source_vehicle_view": "front",
+        "yolo_confidence": 0.27381041646003723,
+        "bbox_xyxy": [
+          0.27251720428466797,
+          0.30052220821380615,
+          0.9531592726707458,
+          0.8547285199165344
+        ]
+      }
+    ],
+    "raw_response_excerpt": "{\n  \"assessments\": [\n    {\n      \"damage_id\": \"042f47a9-0217-453f-b759-ab247c718e39\",\n      \"damage_category\": \"dent\",\n      \"estimated_severity\": \"minor\",\n      \"visual_observations\": \"The front bumper and hood area appear generally clean with no pronounced surface deformation visible in the low-resolution image.\",\n      \"estimated_repair_cost_min\": 0.0,\n      \"estimated_repair_cost_max\": 1500.0,\n      \"suggested_deduction\": 0.0,\n      \"uncertainty\": \"YOLO confidence is low (0.2738) and the image resolution is limited (300x300), making fine surface details hard to verify.\",\n      \"explanation\": \"No significant physical dent or major structural distortion is clearly discernible on the front fascia; provisional cost estimation reflects potential minor touch-ups or false positive considerati",
+    "parsed_valid": true,
+    "validation_warnings": [],
+    "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.5-flash-lite'.",
+    "generated_at": "2026-11-29T15:27:13.293983Z"
+  },
+  "provisional_valuation": {
+    "status": "AI_ESTIMATED_PROVISIONAL",
+    "currency": "INR",
+    "predicted_base_price_inr": 583621.01,
+    "total_ai_estimated_deduction_inr": 0.0,
+    "provisional_adjusted_value_inr": 583621.01,
+    "total_repair_cost_min_inr": 0.0,
+    "total_repair_cost_max_inr": 1500.0,
+    "deduction_count_applied": 1,
+    "duplicate_suppressed_count": 0,
+    "excessive_deduction_capped": false,
+    "validation_notes": [],
+    "workshop_catalog_status": "SEPARATE_UNVERIFIED_CATALOG_NOT_USED",
+    "disclaimer": "AI_ESTIMATED_PROVISIONAL: Repair costs and deductions are AI-estimated from visible damage cues only. They do not represent certified workshop repair quotations, do not detect hidden structural/mechanical damage, and are not a guaranteed resale market price. Unverified workshop catalog values are excluded."
+  },
+  "final_explanation": {
+    "status": "GEMINI_LIVE",
+    "requested_model": "gemini-3.8-flash",
+    "model_used": "gemini-3.5-flash-lite",
+    "markdown": "### 1. Executive Summary\n- **Workflow Mode:** AI_ONLY_DEMO\n- **Damage Assessment Status:** GEMINI_LIVE\n- **Valuation Status:** AI_ESTIMATED_PROVISIONAL\n- **Raw YOLO Detections Count:** 1\n- **Total AI Estimated Deduction (INR):** \u20b90.0\n- **Total Repair Cost Range (INR):** \u20b90.0 to \u20b91,500.0\n\n---\n\n### 2. Original CatBoost Base Valuation (immutable)\n- **Original CatBoost Base Price (INR):** \u20b9583,621.01\n\n---\n\n### 3. YOLO Damage Detections & Gemini Assessment\n- **Assessed Defects:**\n  - **Damage ID:** `042f47a9-0217-453f-b759-ab247c718e39`\n  - **Damage Category:** Dent\n  - **Estimated Severity:** Minor\n  - **Is Duplicate:** False\n  - **Uncertainty:** YOLO confidence is low (0.2738) and the image resolution is limited (300x300), making fine surface details hard to verify.\n\n---\n\n### 4. Estimated Repair Cost Range & Applied Deduction\n- **Total Repair Cost Min (INR):** \u20b90.0\n- **Total Repair Cost Max (INR):** \u20b91,500.0\n- **Applied Deduction for Defect:** \u20b90.0\n- **Total AI Estimated Deduction (INR):** \u20b90.0\n\n---\n\n### 5. Provisional Adjusted Value & Disclaimers\n- **Provisional Adjusted Value (INR):** \u20b9583,621.01\n- **Valuation Status:** AI_ESTIMATED_PROVISIONAL\n- **Disclaimer:** AI_ESTIMATED_PROVISIONAL: Repair costs and deductions are AI-estimated from visible damage cues only. They do not represent certified workshop repair quotations, do not detect hidden structural/mechanical damage, and are not a guaranteed resale market price. Unverified workshop catalog values are excluded.",
+    "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.5-flash-lite'.",
+    "raw_response_excerpt": "### 1. Executive Summary\n- **Workflow Mode:** AI_ONLY_DEMO\n- **Damage Assessment Status:** GEMINI_LIVE\n- **Valuation Status:** AI_ESTIMATED_PROVISIONAL\n- **Raw YOLO Detections Count:** 1\n- **Total AI Estimated Deduction (INR):** \u20b90.0\n- **Total Repair Cost Range (INR):** \u20b90.0 to \u20b91,500.0\n\n---\n\n### 2. Original CatBoost Base Valuation (immutable)\n- **Original CatBoost Base Price (INR):** \u20b9583,621.01\n\n---\n\n### 3. YOLO Damage Detections & Gemini Assessment\n- **Assessed Defects:**\n  - **Damage ID:** `042f47a9-0217-453f-b759-ab247c718e39`\n  - **Damage Category:** Dent\n  - **Estimated Severity:** Mino",
+    "generated_at": "2026-11-29T15:27:33.390853Z"
+  },
+  "human_review_required": false,
+  "legacy_governance_untouched": true
+}

@@ -1,0 +1,14 @@
+{
+  "test_case_id": "E2E-05-Tesla-OOV-NoImages",
+  "model_id": "gemini-3.5-flash-lite",
+  "requested_model": "gemini-3.8-flash",
+  "timestamp": "2026-11-29T15:29:13.234411Z",
+  "input_summary": "Base INR 975921.33, Deduction INR 0.0, Adjusted INR 975921.33",
+  "raw_model_response": "### 1. Executive Summary\n\n* **Workflow Mode:** AI_ONLY_DEMO\n* **Valuation Status:** AI_ESTIMATED_PROVISIONAL\n* **Damage Assessment Status:** FALLBACK_DETERMINISTIC\n* **Raw YOLO Detections Count:** 0\n* **Assessed Defects:** None\n\n---\n\n### 2. Original CatBoost Base Valuation (immutable)\n\n* **Original CatBoost Base Price:** \u20b99,75,921.33\n\n---\n\n### 3. YOLO Damage Detections & Gemini Assessment\n\n* **Raw YOLO Detections Count:** 0\n* **Assessed Defects:** None\n* **Assessment Status:** FALLBACK_DETERMINISTIC\n\n---\n\n### 4. Estimated Repair Cost Range & Applied Deduction\n\n* **Total Repair Cost Min:** \u20b90.0",
+  "parsed_response": {
+    "markdown_length": 1129
+  },
+  "validation_result": "PASSED",
+  "api_status": "GEMINI_LIVE",
+  "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.5-flash-lite'."
+}

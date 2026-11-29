@@ -1,0 +1,26 @@
+id,brand,model,vehicle_age,km_driven,seller_type,fuel_type,transmission_type,mileage,engine,max_power,seats,segment,test_type,predicted_price_inr
+TC-01,Maruti,Alto,8,65000,Individual,Petrol,Manual,22.74,796.0,47.3,5.0,Budget Hatchback,Standard,205048.82
+TC-02,Renault,KWID,4,32000,Individual,Petrol,Manual,25.17,799.0,53.3,5.0,Budget Hatchback,Standard,289793.03
+TC-03,Hyundai,Santro,14,110000,Individual,Petrol,Manual,17.0,1086.0,62.0,5.0,Budget Hatchback (Old),Age Stress (14 yrs),107312.33
+TC-04,Maruti,Wagon R,5,55000,Dealer,CNG,Manual,32.52,998.0,58.3,5.0,Budget Hatchback,CNG Fuel,359753.55
+TC-05,Tata,Tiago,3,28000,Dealer,Petrol,Automatic,23.84,1199.0,84.82,5.0,Compact Hatchback,AMT Automatic,527459.1
+TC-06,Maruti,Swift,5,45000,Individual,Petrol,Manual,21.21,1197.0,81.8,5.0,Premium Hatchback,Standard Preset,469292.63
+TC-07,Hyundai,i20,6,58000,Dealer,Diesel,Manual,22.54,1396.0,88.76,5.0,Premium Hatchback,Diesel Fuel,550790.17
+TC-08,Maruti,Dzire,4,40000,Dealer,Diesel,Manual,28.4,1248.0,74.0,5.0,Compact Sedan,High Mileage (kmpl),652914.74
+TC-09,Honda,Amaze,2,18000,Trustmark Dealer,Petrol,Automatic,18.6,1199.0,88.5,5.0,Compact Sedan,Trustmark + CVT,762292.12
+TC-10,Honda,City,8,75000,Individual,Petrol,Manual,17.8,1497.0,117.3,5.0,Executive Sedan,Standard Preset,474673.25
+TC-11,Hyundai,Creta,3,35000,Dealer,Diesel,Manual,21.4,1493.0,113.4,5.0,Mid SUV,Standard Preset,1126415.51
+TC-12,Kia,Seltos,2,22000,Dealer,Petrol,Automatic,16.5,1353.0,138.08,5.0,Mid SUV,Turbo Petrol DCT,1646611.05
+TC-13,Tata,Nexon,3,30000,Individual,Electric,Automatic,18.0,1198.0,127.0,5.0,Compact SUV,Electric Fuel,917237.69
+TC-14,Mahindra,XUV500,7,85000,Individual,Diesel,Manual,15.1,2179.0,140.0,7.0,Mid SUV (7-Seater),7-Seater Seating,763339.88
+TC-15,Toyota,Innova Crysta,5,70000,Dealer,Diesel,Automatic,14.29,2755.0,171.5,7.0,Premium MPV,High Displacement,1979674.28
+TC-16,Toyota,Fortuner,6,80000,Dealer,Diesel,Automatic,12.9,2755.0,174.5,7.0,Full Luxury SUV,Standard Preset,2240619.01
+TC-17,BMW,3,5,45000,Dealer,Diesel,Automatic,19.59,1995.0,187.74,5.0,Luxury Sedan,German Luxury,2618056.0
+TC-18,Mercedes-Benz,E-Class,6,52000,Dealer,Diesel,Automatic,14.2,2987.0,254.8,5.0,Executive Luxury,V6 Luxury,3466230.46
+TC-19,Porsche,Cayenne,4,24000,Dealer,Petrol,Automatic,9.2,2995.0,335.3,5.0,Ultra Luxury SUV,High-End Tail (>50L),8045383.82
+TC-20,Maruti,800,22,140000,Individual,Petrol,Manual,16.1,796.0,37.0,4.0,Vintage Entry,Extreme Age (22 yrs),58864.77
+TC-21,Toyota,Innova,10,450000,Individual,Diesel,Manual,12.8,2494.0,100.6,8.0,Commercial Fleet,Extreme km (450k km),588466.38
+TC-22,Tesla,Model 3,2,15000,Individual,Electric,Automatic,20.0,1500.0,283.0,5.0,EV (Unseen Brand/Model),Unknown Brand & Model,3564959.31
+TC-23,Genesis,GV80,1,10000,Dealer,Petrol,Automatic,10.5,2497.0,300.0,5.0,Luxury (Unseen Brand/Model),Unknown Brand & Model,6874315.06
+TC-24,Hyundai,Verna,4,40000,Individual,Petrol,Manual,,,,5.0,Mid Sedan,Missing Numeric (NaN Imputation),669237.74
+TC-25,Maruti,Baleno,3,30000,Individual,Petrol,Manual,21.4,1197.0,83.1,,Premium Hatchback,Missing Seats (NaN),626672.72

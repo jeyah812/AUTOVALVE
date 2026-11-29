@@ -1,0 +1,14 @@
+{
+  "test_case_id": "E2E-05-Tesla-OOV-NoImages",
+  "model_id": "gemini-3.5-flash-lite",
+  "requested_model": "gemini-3.8-flash",
+  "timestamp": "2026-11-29T15:29:13.234411Z",
+  "input_summary": "Tesla Model 3 (0 images)",
+  "raw_model_response": "# AutoValue India - Preliminary Damage & Valuation Overview\n\n**Vehicle:** 2-year-old Tesla Model 3 (Electric, Automatic, 14,000 km driven, Individual seller)  \n**Workflow Mode:** AI_ONLY_DEMO  \n\n---\n\n### **1. Immutable Base Valuation**\n* **CatBoost INR Base Price:** `\u20b99,75,921.33` *(Note: Vehicle is flagged as out-of-vocabulary for standard market baselines)*\n\n### **2. Raw Perception & YOLO Detect",
+  "parsed_response": {
+    "markdown_length": 765
+  },
+  "validation_result": "PASSED",
+  "api_status": "GEMINI_LIVE",
+  "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.5-flash-lite'."
+}

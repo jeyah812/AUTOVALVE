@@ -1,0 +1,12 @@
+{
+  "test_case_id": "E2E-03-Toyota-Fortuner-NoImages",
+  "model_id": "gemini-3.8-flash",
+  "requested_model": "gemini-3.8-flash",
+  "timestamp": "2026-11-29T15:28:18.654797Z",
+  "input_summary": "0 uploaded images, 0 YOLO detections",
+  "raw_model_response": null,
+  "parsed_response": [],
+  "validation_result": "VALID",
+  "api_status": "FALLBACK_DETERMINISTIC",
+  "notice": "No vehicle images were uploaded; AI visual damage assessment skipped without inventing defects."
+}

@@ -1,0 +1,14 @@
+{
+  "test_case_id": "E2E-02-Hyundai-Creta-CleanView3",
+  "model_id": "gemini-3.6-flash",
+  "requested_model": "gemini-3.8-flash",
+  "timestamp": "2026-11-29T15:28:06.263158Z",
+  "input_summary": "Base INR 1075017.52, Deduction INR 0.0, Adjusted INR 1075017.52",
+  "raw_model_response": "# AutoValue India Valuation & Appraisal Report\n\n---\n\n### 1. Executive Summary\n* **Workflow Mode:** `AI_ONLY_DEMO`\n* **Valuation Status:** `AI_ESTIMATED_PROVISIONAL`\n* **Damage Assessment Status:** `GEMINI_LIVE`\n\nThis automated appraisal report presents the vehicle valuation generated under the `AI_ONLY_DEMO` workflow. Based on the initial statistical model and visual defect detection pipeline, no visual defects were identified. Consequently, the provisional adjusted valuation matches the baseline valuation without any deductions applied.\n\n---\n\n### 2. Original CatBoost Base Valuation (immutable",
+  "parsed_response": {
+    "markdown_length": 2026
+  },
+  "validation_result": "PASSED",
+  "api_status": "GEMINI_LIVE",
+  "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.6-flash'."
+}

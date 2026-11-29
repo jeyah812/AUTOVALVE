@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-11-29T15:29:13.493598+00:00",
+  "configured_gemini_model_id": "gemini-3.8-flash",
+  "gemini_connection_test": {
+    "test_case_id": "LIVE-GEMINI-CONN-01",
+    "model_id": "gemini-3.5-flash-lite",
+    "requested_model": "gemini-3.8-flash",
+    "timestamp": "2026-11-29T15:26:11.593401+00:00",
+    "input_summary": "JSON connectivity prompt to Gemini generateContent",
+    "raw_model_response": "{\"connection_ok\": true}",
+    "parsed_response": {
+      "ok": true
+    },
+    "validation_result": "PASSED_LIVE",
+    "api_status": "GEMINI_LIVE",
+    "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.5-flash-lite'."
+  },
+  "pytest_summary": {
+    "total_executed": 386,
+    "passed": 386,
+    "failed": 0,
+    "skipped": 0,
+    "previous_baseline_passed": 274,
+    "new_phase10_tests": 112
+  },
+  "real_yolo_cpu_inferences": 11,
+  "real_unique_local_images": 9,
+  "degraded_real_image_variants": 2,
+  "real_gemini_api_calls": 17,
+  "device": "cpu (torch.cuda.is_available() == False)",
+  "e2e_live_scenarios_executed": 6
+}

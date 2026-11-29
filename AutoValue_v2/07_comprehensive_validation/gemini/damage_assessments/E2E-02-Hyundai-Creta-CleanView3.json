@@ -1,0 +1,12 @@
+{
+  "test_case_id": "E2E-02-Hyundai-Creta-CleanView3",
+  "model_id": "gemini-3.6-flash",
+  "requested_model": "gemini-3.8-flash",
+  "timestamp": "2026-11-29T15:28:06.263158Z",
+  "input_summary": "1 uploaded images, 0 YOLO detections",
+  "raw_model_response": "{\"assessments\":[],\"overall_uncertainty\":\"The image is low resolution (300x300 pixels) and shows a Toyota front fascia, which mismatches the payload metadata (Hyundai Creta / rear view). No visible damage candidates were detected by YOLO or visually observed on the front bumper, hood, headlights, or windshield.\"}",
+  "parsed_response": [],
+  "validation_result": "VALID",
+  "api_status": "GEMINI_LIVE",
+  "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.6-flash'."
+}

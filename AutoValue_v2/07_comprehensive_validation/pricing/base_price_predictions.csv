@@ -1,0 +1,7 @@
+scenario_id,brand,model,vehicle_age,km_driven,predicted_base_price_inr,is_oov,model_identifier
+E2E-01-Maruti-Swift-Sample1,Maruti,Swift,5,42000,583621.01,False,catboost_price_model_v1_0191ad31
+E2E-02-Hyundai-Creta-CleanView3,Hyundai,Creta,3,28000,1075017.52,False,catboost_price_model_v1_0191ad31
+E2E-03-Toyota-Fortuner-NoImages,Toyota,Fortuner,4,55000,924195.27,False,catboost_price_model_v1_0191ad31
+E2E-04-Maruti-MultiAngle-1and2,Maruti,Baleno,4,33000,741841.13,False,catboost_price_model_v1_0191ad31
+E2E-05-Tesla-OOV-NoImages,Tesla,Model 3,2,14000,975921.33,True,catboost_price_model_v1_0191ad31
+E2E-06-Damaged-CarddVal1193,Hyundai,i20,4,35000,697804.73,False,catboost_price_model_v1_0191ad31

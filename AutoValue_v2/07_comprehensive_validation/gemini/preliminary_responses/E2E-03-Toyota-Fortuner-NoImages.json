@@ -1,0 +1,14 @@
+{
+  "test_case_id": "E2E-03-Toyota-Fortuner-NoImages",
+  "model_id": "gemini-3.6-flash",
+  "requested_model": "gemini-3.8-flash",
+  "timestamp": "2026-11-29T15:28:18.654797Z",
+  "input_summary": "Toyota Fortuner (0 images)",
+  "raw_model_response": "### AutoValue India \u2014 Preliminary Damage & Valuation Overview\n\n**Vehicle Details**\n* **Make & Model:** Toyota Fortuner\n* **Age:** 4 years\n* **Fuel Type:** Diesel\n* **Transmission:** Automatic\n* **Distance Driven:** 55,000 km\n* **Seller Type:** Dealer\n\n---\n\n### Baseline Valuation\n* **CatBoost Base Valuation:** **\u20b99,24,195.27 INR**  \n  *(Note: This is an immutable baseline price calculated prior to ",
+  "parsed_response": {
+    "markdown_length": 847
+  },
+  "validation_result": "PASSED",
+  "api_status": "GEMINI_LIVE",
+  "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.6-flash'."
+}
