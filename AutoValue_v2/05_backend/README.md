@@ -24,8 +24,28 @@ pricing path.
   checkpoint integrity, bounding boxes, multiple views, empty results, review
   governance, and inference failures.
 
-The authentic checkpoint remains at its documented Colab Drive location and is
-not present for local inference. Do not configure `models/best.pt`: that local
-checkpoint is the rejected generic COCO artifact. Live YOLO inference and GPU
-execution remain unverified until the authentic weights are provisioned in the
-target runtime.
+## Phase 8–10: Fresh Clone Model Setup & Runtime Guide
+
+1. **Required model artifacts (`models/` at repository root):**
+   - `models/catboost_price_model.pkl` — expected SHA-256: `0191ad318044fab39b88946ebdb5846b560bdc16e75ccdc7e33c0a838b1bf53f`
+   - `models/cardd_best.pt` — expected SHA-256: `dacbca41954fb5d836a3a975fd0fd8bc4b5f8df75b7ce5315359ea74936ddeca`
+   - Do **not** configure `models/best.pt` or `models/yolo11s.pt` as CarDD weights: both are generic COCO artifacts and will fail SHA-256 checkpoint verification cleanly.
+
+2. **Environment setup:**
+   Copy `.env.example` to `.env` at the repository root and set:
+   - `GEMINI_API_KEY=<your-google-ai-studio-key>` (never commit `.env`)
+   - `GEMINI_MODEL_ID=gemini-3.8-flash`
+   - `AUTOVALUE_CARDD_CHECKPOINT_PATH=models/cardd_best.pt`
+   - `AUTOVALUE_CARDD_DEVICE=cpu` (or `cuda:0` when CUDA GPU is available)
+
+3. **Install pinned dependencies, run backend & tests from repository root or `AutoValue_v2/05_backend`:**
+   ```bash
+   pip install -r AutoValue_v2/05_backend/requirements.txt
+   uvicorn api_app:app --app-dir AutoValue_v2/05_backend --host 127.0.0.1 --port 8000
+   python -m pytest AutoValue_v2/05_backend/tests -v --tb=short
+   ```
+
+4. **Upload & session limits:**
+   - Per-file limit: 15 MiB (`image/jpeg`, `image/png`, `image/webp`)
+   - Per-request limits: up to 12 images and 60 MiB total streamed payload (HTTP `413` on exceedance)
+   - Session state (`AppraisalService` and `AiOnlyAppraisalService`) is in-memory per single worker process and resets on restart.

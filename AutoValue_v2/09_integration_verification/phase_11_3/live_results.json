@@ -1,0 +1,319 @@
+{
+  "preflight_url": "http://127.0.0.1:8000",
+  "scenarios": {
+    "A_normal_appraisal": {
+      "status_code": 201,
+      "session_id": "f6c45307-28a1-42b4-b73a-fccdbdba3f75",
+      "workflow_mode": "AI_ONLY_DEMO",
+      "perception_available": true,
+      "tier1_base_price": 583621.01,
+      "detection_status": "CANDIDATE_DEFECTS_DETECTED",
+      "detection_count": 3,
+      "prelim_status": "GEMINI_LIVE",
+      "assessment_status": "GEMINI_LIVE",
+      "assessment_model_used": "gemini-3.5-flash-lite",
+      "assessment_parsed_valid": true,
+      "assessment_sources": [
+        "gemini_live",
+        "gemini_live",
+        "gemini_live"
+      ],
+      "deduction_basis": "gemini_live",
+      "has_fallback": false,
+      "total_deduction_inr": 14000.0,
+      "provisional_value_inr": 569621.01,
+      "final_status": "GEMINI_LIVE",
+      "notice": "Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.5-flash-lite'."
+    },
+    "B_multi_batch_8_images": {
+      "status_code": 201,
+      "uploaded_count": 8,
+      "detection_count": 7,
+      "assessment_status": "GEMINI_LIVE",
+      "assessment_parsed_valid": true,
+      "deduction_basis": "gemini_live",
+      "all_origin_images_linked": true,
+      "assessments_origin_summary": [
+        {
+          "damage_id": "85063a19-013e-4bd1-974e-8343dcef95fd",
+          "source_image_id": "bf9307f6-abee-4d37-841c-cf79c63733de",
+          "origin_file": "cardd_val_000970_glass_shatter.jpg",
+          "category": "tire_flat",
+          "source": "gemini_live",
+          "is_duplicate": false,
+          "dup_of": null
+        },
+        {
+          "damage_id": "3a9d4aca-2c81-44cb-80c8-8f9d638908b7",
+          "source_image_id": "263e580e-d8ce-48e9-9892-2cf00108660a",
+          "origin_file": "cardd_val_001193_crack.jpg",
+          "category": "scratch",
+          "source": "gemini_live",
+          "is_duplicate": false,
+          "dup_of": null
+        },
+        {
+          "damage_id": "2797e5ac-d6f5-407b-ba17-3853f1c2d1a9",
+          "source_image_id": "263e580e-d8ce-48e9-9892-2cf00108660a",
+          "origin_file": "cardd_val_001193_crack.jpg",
+          "category": "dent",
+          "source": "gemini_live",
+          "is_duplicate": false,
+          "dup_of": null
+        },
+        {
+          "damage_id": "9060bb95-4e10-40f1-90e3-a930655adc8f",
+          "source_image_id": "fba9839e-7aa6-4675-8c3b-7135c1fbad42",
+          "origin_file": "cardd_val_001331_scratches.jpg",
+          "category": "scratch",
+          "source": "gemini_live",
+          "is_duplicate": false,
+          "dup_of": null
+        },
+        {
+          "damage_id": "a70e28a9-9549-48ef-823f-2cbb302ef165",
+          "source_image_id": "349b0834-bc0b-4161-ab14-7309880b5180",
+          "origin_file": "cardd_val_003785_tire_flat.jpg",
+          "category": "glass_shatter",
+          "source": "gemini_live",
+          "is_duplicate": false,
+          "dup_of": null
+        },
+        {
+          "damage_id": "52c84b5b-36dc-4635-9526-6c48bf5addcc",
+          "source_image_id": "8de07961-4f64-4200-9228-e312bab56337",
+          "origin_file": "sample_car_view1.jpg",
+          "category": "dent",
+          "source": "gemini_live",
+          "is_duplicate": false,
+          "dup_of": null
+        },
+        {
+          "damage_id": "bec7a704-3c10-4ce4-8c45-31196a2c1ff6",
+          "source_image_id": "194f0002-2187-4e5f-b47c-bd51789e8450",
+          "origin_file": "sample_car_view2.jpg",
+          "category": "dent",
+          "source": "gemini_live",
+          "is_duplicate": true,
+          "dup_of": "52c84b5b-36dc-4635-9526-6c48bf5addcc"
+        }
+      ],
+      "notice": "batch_1: Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.5-flash-lite'.; batch_2: Primary model 'gemini-3.8-flash' was unavailable; served live via 'gemini-3.5-flash-lite'."
+    },
+    "C_zero_detection": {
+      "sample_car_view3": {
+        "status_code": 201,
+        "detection_status": "ZERO_DETECTIONS_LOGGED",
+        "detection_count": 0,
+        "assessments_count": 0,
+        "total_deduction_inr": 0.0
+      },
+      "clean_neutral_png": {
+        "status_code": 201,
+        "detection_status": "ZERO_DETECTIONS_LOGGED",
+        "detection_count": 0,
+        "assessments_count": 0,
+        "deduction_basis": "none",
+        "total_deduction_inr": 0.0
+      }
+    },
+    "D_invalid_uploads": {
+      "unsupported_txt": {
+        "status_code": 422,
+        "detail": {
+          "detail": "Uploaded file is not a readable image: cannot identify image file <_io.BytesIO object at 0x000001A8C1F2BC40>"
+        }
+      },
+      "corrupt_jpg": {
+        "status_code": 422,
+        "detail": {
+          "detail": "Uploaded file is not a readable image: Truncated File Read"
+        }
+      },
+      "over_12_images": {
+        "status_code": 413,
+        "detail": {
+          "detail": "Too many uploaded images (13); maximum allowed is 12."
+        }
+      },
+      "over_15mb_file": {
+        "status_code": 413,
+        "detail": {
+          "detail": "Uploaded file 'big.png' exceeds 15728640 byte limit."
+        }
+      },
+      "over_60mb_total": {
+        "status_code": 413,
+        "detail": {
+          "detail": "Request Content-Length exceeds maximum 62914560 byte upload limit."
+        }
+      },
+      "existing_session_preserved": 200
+    },
+    "E_gemini_fallback_isolated_server": {
+      "status_code": 201,
+      "assessment_status": "FALLBACK_DETERMINISTIC",
+      "deduction_basis": "heuristic_fallback",
+      "has_fallback": true,
+      "validation_notes": [
+        "Repair deductions above are deterministic heuristic fallback estimates (not live Gemini output and not empirical workshop catalog prices)."
+      ],
+      "final_markdown_excerpt": "### Final AI Appraisal Report (Deterministic Fallback)\n\n*Notice: GEMINI_API_KEY is not configured; using deterministic fallback.*\n\n- **Original CatBoost Base Price:** INR 583,621.01\n- **Deduction Provenance (`heuristic_fallback`):** Deterministic heuristic fallback estimates (non-empirical, unverified by workshop)\n- **Estimated Repair Cost Range:**",
+      "notice": "GEMINI_API_KEY is not configured; using deterministic fallback."
+    }
+  },
+  "governed": {
+    "create_status": 201,
+    "session_id": "6eb7e56e-c14e-4be1-8b2a-ddac1056634c",
+    "initial_review_status": "PENDING_REVIEW",
+    "initial_assessment_state": "DEFECTS_AWAITING_REVIEW",
+    "pending_count": 1,
+    "premature_finalize_status": 409,
+    "forged_body_finalize_status": 422,
+    "unknown_det_review_status": 404,
+    "missing_severity_review_status": 200,
+    "valid_review_status": 200,
+    "review_result_status": "REVIEW_COMPLETED",
+    "finalize_status": 200,
+    "final_assessment_state": "DEFECTS_CONFIRMED",
+    "confirmed_yolo_count": 1,
+    "rejected_count": 0,
+    "tier3_status": "Repair estimate unavailable",
+    "min_adjusted_price": null,
+    "governance_verified": null,
+    "cross_workflow_isolation": {
+      "ai_sid_in_governed_endpoint": 404,
+      "gov_sid_in_ai_endpoint": 404
+    }
+  },
+  "concurrency": {
+    "six_independent_sessions": [
+      {
+        "idx": 0,
+        "session_id": "bdf0f18c-2d2f-4501-b72d-ae2ee46f1b15",
+        "create_code": 201,
+        "review_code": 200,
+        "finalize_code": 200,
+        "km_echoed": 10000,
+        "expected_km": 10000
+      },
+      {
+        "idx": 1,
+        "session_id": "9192572c-a0ec-4ad9-84d1-f9e0d1111203",
+        "create_code": 201,
+        "review_code": 200,
+        "finalize_code": 200,
+        "km_echoed": 14000,
+        "expected_km": 14000
+      },
+      {
+        "idx": 2,
+        "session_id": "b4d1a721-6eb8-4ef6-9c7d-ac5a5b633e3d",
+        "create_code": 201,
+        "review_code": 200,
+        "finalize_code": 200,
+        "km_echoed": 18000,
+        "expected_km": 18000
+      },
+      {
+        "idx": 3,
+        "session_id": "ba12d149-f596-4e26-94f6-3ad26bd3900d",
+        "create_code": 201,
+        "review_code": 200,
+        "finalize_code": 200,
+        "km_echoed": 22000,
+        "expected_km": 22000
+      },
+      {
+        "idx": 4,
+        "session_id": "78237620-9371-4c21-ba87-9cccebf210d4",
+        "create_code": 201,
+        "review_code": 200,
+        "finalize_code": 200,
+        "km_echoed": 26000,
+        "expected_km": 26000
+      },
+      {
+        "idx": 5,
+        "session_id": "6efa7306-787d-460c-aa35-615692a0b690",
+        "create_code": 201,
+        "review_code": 200,
+        "finalize_code": 200,
+        "km_echoed": 30000,
+        "expected_km": 30000
+      }
+    ],
+    "unique_session_ids": 6,
+    "all_km_matched": true,
+    "shared_session_ops": [
+      {
+        "op": "review",
+        "code": 200
+      },
+      {
+        "op": "get",
+        "code": 200,
+        "sid_match": true
+      },
+      {
+        "op": "review",
+        "code": 200
+      },
+      {
+        "op": "get",
+        "code": 200,
+        "sid_match": true
+      },
+      {
+        "op": "get",
+        "code": 200,
+        "sid_match": true
+      },
+      {
+        "op": "finalize",
+        "code": 200
+      }
+    ]
+  },
+  "health": {
+    "status_code": 200,
+    "body": {
+      "status": "ok",
+      "catboost_loaded": true,
+      "catboost_model_identifier": "catboost_price_model_v1_0191ad31",
+      "catboost_sha256": "0191ad318044fab39b88946ebdb5846b560bdc16e75ccdc7e33c0a838b1bf53f",
+      "perception_configured": true,
+      "cardd_model_identifier": "cardd-yolo11s:sha256:dacbca41954fb5d836a3a975fd0fd8bc4b5f8df75b7ce5315359ea74936ddeca",
+      "cardd_expected_sha256": "dacbca41954fb5d836a3a975fd0fd8bc4b5f8df75b7ce5315359ea74936ddeca",
+      "gemini_configured": true,
+      "gemini_model_id": "gemini-3.8-flash",
+      "ai_only_demo_supported": true,
+      "repair_catalog_verification_status": "UNVERIFIED_PENDING_EMPIRICAL_AUDIT"
+    }
+  },
+  "in_process_probes": {
+    "cross_batch_duplicate": {
+      "status": "GEMINI_LIVE",
+      "parsed_valid": true,
+      "duplicate_suppressed_count": 1,
+      "deduction_inr": 6500.0
+    },
+    "cross_batch_cycle": {
+      "status": "FALLBACK_DETERMINISTIC",
+      "parsed_valid": false,
+      "warnings": [
+        "Cyclic duplicate_of_damage_id relationship across image batches rejected for ['p11-det-1', 'p11-det-7']; reverted affected candidates to heuristic_fallback."
+      ],
+      "all_heuristic_fallback": true
+    },
+    "mixed_deduction_explanation": {
+      "deduction_basis": "mixed",
+      "has_fallback": true,
+      "validation_notes": [
+        "Mixed deduction basis: provisional total combines live Gemini assessments with deterministic heuristic fallback estimates for omitted candidate(s); heuristic values are non-empirical and not verified workshop repair costs."
+      ],
+      "fallback_markdown_has_mixed": true,
+      "fallback_markdown_has_non_verified": true
+    }
+  }
+}

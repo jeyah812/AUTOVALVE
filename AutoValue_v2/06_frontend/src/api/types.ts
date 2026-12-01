@@ -412,6 +412,14 @@ export interface ModelLabEvidenceResponse {
 
 export type AiGeminiCallStatus = "GEMINI_LIVE" | "FALLBACK_DETERMINISTIC";
 
+export type AiAssessmentSource = "gemini_live" | "heuristic_fallback";
+
+export type AiDeductionBasis =
+  | "none"
+  | "gemini_live"
+  | "heuristic_fallback"
+  | "mixed";
+
 export interface AiDamageAssessmentItem {
   damage_id: string;
   damage_category: CarDDDamageClass;
@@ -422,6 +430,7 @@ export interface AiDamageAssessmentItem {
   suggested_deduction: number;
   uncertainty: string;
   explanation: string;
+  assessment_source?: AiAssessmentSource | string;
   is_duplicate: boolean;
   duplicate_of_damage_id: string | null;
   deduction_counted: boolean;
@@ -465,6 +474,8 @@ export interface AiProvisionalValuation {
   deduction_count_applied: number;
   duplicate_suppressed_count: number;
   excessive_deduction_capped: boolean;
+  deduction_basis?: AiDeductionBasis | string;
+  has_fallback_heuristic_estimates?: boolean;
   validation_notes: string[];
   workshop_catalog_status: "SEPARATE_UNVERIFIED_CATALOG_NOT_USED";
   disclaimer: string;

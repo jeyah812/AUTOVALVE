@@ -177,6 +177,30 @@ def calculate_provisional_valuation(
 
     provisional_value = round(max(0.0, base_price - total_deduction), 2)
 
+    if not counted_items:
+        deduction_basis = "none"
+        has_fallback = False
+    else:
+        sources = {item.assessment_source for item in counted_items}
+        if sources == {"gemini_live"}:
+            deduction_basis = "gemini_live"
+            has_fallback = False
+        elif sources == {"heuristic_fallback"}:
+            deduction_basis = "heuristic_fallback"
+            has_fallback = True
+            notes.append(
+                "Repair deductions above are deterministic heuristic fallback estimates "
+                "(not live Gemini output and not empirical workshop catalog prices)."
+            )
+        else:
+            deduction_basis = "mixed"
+            has_fallback = "heuristic_fallback" in sources
+            notes.append(
+                "Mixed deduction basis: provisional total combines live Gemini assessments "
+                "with deterministic heuristic fallback estimates for omitted candidate(s); "
+                "heuristic values are non-empirical and not verified workshop repair costs."
+            )
+
     valuation = AiProvisionalValuation(
         predicted_base_price_inr=base_price,
         total_ai_estimated_deduction_inr=total_deduction,
@@ -186,6 +210,8 @@ def calculate_provisional_valuation(
         deduction_count_applied=len(counted_items),
         duplicate_suppressed_count=len(deduped) - len(counted_items),
         excessive_deduction_capped=capped,
+        deduction_basis=deduction_basis,
+        has_fallback_heuristic_estimates=has_fallback,
         validation_notes=tuple(notes),
         disclaimer=_PROVISIONAL_DISCLAIMER,
     )

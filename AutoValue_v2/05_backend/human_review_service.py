@@ -6,6 +6,7 @@ from collections import OrderedDict
 from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import datetime, timezone
+import threading
 from typing import Literal, Optional
 from uuid import uuid4
 
@@ -145,6 +146,7 @@ class HumanReviewService:
     def __init__(self) -> None:
         self._sessions: dict[str, HumanReviewSession] = {}
         self._custody_ledger: dict[str, _SessionCustodyRecord] = {}
+        self._lock = threading.RLock()
 
     @staticmethod
     def _resolve_pricing_baseline(
@@ -284,15 +286,16 @@ class HumanReviewService:
             pending_detection_ids=pending_ids,
             audit_history=tuple(audit_entries),
         )
-        self._sessions[session_id] = session
-        self._custody_ledger[session_id] = _SessionCustodyRecord(
-            session_id=session_id,
-            lifecycle_origin=lifecycle_origin,
-            pricing_baseline=captured_baseline,
-            detection_batch=detection_batch,
-            revision=0,
-            current_result=None,
-        )
+        with self._lock:
+            self._sessions[session_id] = session
+            self._custody_ledger[session_id] = _SessionCustodyRecord(
+                session_id=session_id,
+                lifecycle_origin=lifecycle_origin,
+                pricing_baseline=captured_baseline,
+                detection_batch=detection_batch,
+                revision=0,
+                current_result=None,
+            )
         return session
 
     def create_session(
@@ -421,7 +424,8 @@ class HumanReviewService:
         if not isinstance(review_result, HumanReviewResult):
             return False, ("review_result must be a HumanReviewResult instance.",), None
 
-        custody = self._custody_ledger.get(review_result.session_id)
+        with self._lock:
+            custody = self._custody_ledger.get(review_result.session_id)
         if custody is None:
             return (
                 False,
@@ -463,7 +467,8 @@ class HumanReviewService:
 
     def get_session(self, session_id: str) -> HumanReviewSession:
         """Retrieve an existing review session snapshot."""
-        session = self._sessions.get(session_id)
+        with self._lock:
+            session = self._sessions.get(session_id)
         if session is None:
             raise ReviewSessionNotFoundError(
                 f"Review session '{session_id}' was not found."
@@ -491,6 +496,23 @@ class HumanReviewService:
         reviewer_id: str = "appraiser_default",
     ) -> HumanReviewResult:
         """Apply explicit appraiser decisions, manual defects, or undamaged confirmation."""
+        with self._lock:
+            return self._submit_review_decisions_locked(
+                session_id=session_id,
+                decisions=decisions,
+                manual_defects=manual_defects,
+                confirm_undamaged=confirm_undamaged,
+                reviewer_id=reviewer_id,
+            )
+
+    def _submit_review_decisions_locked(
+        self,
+        session_id: str,
+        decisions: Sequence[HumanReviewDecision] = (),
+        manual_defects: Sequence[ConfirmedDefect] = (),
+        confirm_undamaged: bool = False,
+        reviewer_id: str = "appraiser_default",
+    ) -> HumanReviewResult:
         session = self.get_session(session_id)
         custody = self._custody_ledger.get(session_id)
         if custody is None:

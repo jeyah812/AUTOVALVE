@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 import csv
+import functools
 import json
+import logging
 import os
 from pathlib import Path
 from typing import Any, Optional
 
+import anyio
 from fastapi import FastAPI, File, Form, HTTPException, Request, Response, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
@@ -29,12 +32,13 @@ try:
         CheckpointNotFoundError,
         ImageValidationError,
         InferenceBackendError,
+        TaxonomyMismatchError,
     )
     from .damage_schemas import CarDDDamageClass, UploadedImage, VehicleView
     from .damage_service import DEFAULT_CONFIDENCE_THRESHOLD, DamageDetectionService
     from .exceptions import InvalidSpecificationError, PricingEngineError
     from .gemini_service import GeminiExplanationService
-    from .image_validation import validate_uploaded_image
+    from .image_validation import MAX_IMAGE_BYTES, validate_uploaded_image
     from .model_loader import EXPECTED_CATBOOST_SHA256
     from .pricing_service import PricingService
     from .repair_service import RepairEstimationService
@@ -68,12 +72,13 @@ except ImportError:
         CheckpointNotFoundError,
         ImageValidationError,
         InferenceBackendError,
+        TaxonomyMismatchError,
     )
     from damage_schemas import CarDDDamageClass, UploadedImage, VehicleView
     from damage_service import DEFAULT_CONFIDENCE_THRESHOLD, DamageDetectionService
     from exceptions import InvalidSpecificationError, PricingEngineError
     from gemini_service import GeminiExplanationService
-    from image_validation import validate_uploaded_image
+    from image_validation import MAX_IMAGE_BYTES, validate_uploaded_image
     from model_loader import EXPECTED_CATBOOST_SHA256
     from pricing_service import PricingService
     from repair_service import RepairEstimationService
@@ -184,6 +189,12 @@ class ReviewSubmissionRequest(BaseModel):
     reviewer_id: str = Field(default="appraiser_default", min_length=1)
 
 
+_LOGGER = logging.getLogger("autovalue.api")
+MAX_IMAGES_PER_REQUEST = 12
+MAX_TOTAL_UPLOAD_BYTES = 60 * 1024 * 1024
+_UPLOAD_CHUNK_BYTES = 65536
+
+
 def _get_allowed_origins() -> list[str]:
     raw = os.environ.get(
         "AUTOVALUE_ALLOWED_ORIGINS",
@@ -193,20 +204,144 @@ def _get_allowed_origins() -> list[str]:
     return origins or ["http://localhost:5173"]
 
 
+def _resolve_checkpoint_path(raw_path: str) -> Path:
+    candidate = Path(raw_path)
+    if candidate.is_file():
+        return candidate.resolve()
+    if candidate.is_absolute():
+        return candidate
+    repo_relative = Path(__file__).resolve().parents[2] / candidate
+    if repo_relative.is_file():
+        return repo_relative.resolve()
+    return candidate
+
+
 def _build_optional_damage_service() -> Optional[DamageDetectionService]:
     checkpoint_path = os.environ.get("AUTOVALUE_CARDD_CHECKPOINT_PATH", "").strip()
     if not checkpoint_path:
         return None
+    resolved_path = _resolve_checkpoint_path(checkpoint_path)
     device = os.environ.get("AUTOVALUE_CARDD_DEVICE", "cpu").strip() or "cpu"
     try:
-        adapter = UltralyticsYoloAdapter(checkpoint_path=checkpoint_path, device=device)
+        adapter = UltralyticsYoloAdapter(checkpoint_path=resolved_path, device=device)
         return DamageDetectionService(adapter)
     except (
         CheckpointNotFoundError,
         CheckpointIntegrityError,
+        TaxonomyMismatchError,
         InferenceBackendError,
-    ):
+    ) as exc:
+        _LOGGER.warning("CarDD perception disabled during startup: %s", exc)
         return None
+
+
+async def _read_upload_bounded(
+    upload: UploadFile,
+    max_file_bytes: int,
+    remaining_request_bytes: int,
+) -> bytes:
+    """Read an uploaded file in chunks and abort before buffering oversized payloads."""
+    if upload.size is not None:
+        if upload.size > max_file_bytes:
+            raise HTTPException(
+                status_code=413,
+                detail=f"Uploaded file '{upload.filename}' exceeds {max_file_bytes} byte limit.",
+            )
+        if upload.size > remaining_request_bytes:
+            raise HTTPException(
+                status_code=413,
+                detail=f"Total request upload exceeds {MAX_TOTAL_UPLOAD_BYTES} byte limit.",
+            )
+
+    chunks: list[bytes] = []
+    file_total = 0
+    while True:
+        chunk = await upload.read(_UPLOAD_CHUNK_BYTES)
+        if not chunk:
+            break
+        file_total += len(chunk)
+        if file_total > max_file_bytes:
+            raise HTTPException(
+                status_code=413,
+                detail=f"Uploaded file '{upload.filename}' exceeds {max_file_bytes} byte limit.",
+            )
+        if file_total > remaining_request_bytes:
+            raise HTTPException(
+                status_code=413,
+                detail=f"Total request upload exceeds {MAX_TOTAL_UPLOAD_BYTES} byte limit.",
+            )
+        chunks.append(chunk)
+    return b"".join(chunks)
+
+
+async def _parse_and_ingest_uploads(
+    request: Request,
+    spec_json: str,
+    views_json: str,
+    images: list[UploadFile],
+    max_file_bytes: int = MAX_IMAGE_BYTES,
+    max_total_bytes: int = MAX_TOTAL_UPLOAD_BYTES,
+    max_images: int = MAX_IMAGES_PER_REQUEST,
+) -> tuple[dict[str, Any], list[UploadedImage]]:
+    """Validate request-level size, JSON fields, and bounded file streams before processing."""
+    content_length_raw = request.headers.get("content-length")
+    if content_length_raw is not None:
+        try:
+            content_length = int(content_length_raw)
+        except ValueError:
+            content_length = -1
+        # Allow 2 MiB overhead for multipart boundaries and form fields
+        if content_length > max_total_bytes + 2 * 1024 * 1024:
+            raise HTTPException(
+                status_code=413,
+                detail=f"Request Content-Length exceeds maximum {max_total_bytes} byte upload limit.",
+            )
+
+    if len(images) > max_images:
+        raise HTTPException(
+            status_code=413,
+            detail=f"Too many uploaded images ({len(images)}); maximum allowed is {max_images}.",
+        )
+
+    try:
+        raw_spec = json.loads(spec_json)
+        if not isinstance(raw_spec, dict):
+            raise InvalidSpecificationError("spec_json must encode a JSON object.")
+    except json.JSONDecodeError as exc:
+        raise InvalidSpecificationError(f"Invalid spec_json payload: {exc}") from exc
+
+    try:
+        raw_views = json.loads(views_json)
+        if not isinstance(raw_views, list):
+            raise ImageValidationError("views_json must encode a JSON array.")
+    except json.JSONDecodeError as exc:
+        raise ImageValidationError(f"Invalid views_json payload: {exc}") from exc
+
+    if raw_views and len(raw_views) != len(images):
+        raise ImageValidationError(
+            "Length of views_json must match the number of uploaded images when supplied."
+        )
+
+    uploaded: list[UploadedImage] = []
+    remaining_bytes = max_total_bytes
+    for idx, upload in enumerate(images):
+        payload = await _read_upload_bounded(
+            upload=upload,
+            max_file_bytes=max_file_bytes,
+            remaining_request_bytes=remaining_bytes,
+        )
+        remaining_bytes -= len(payload)
+        view_val = raw_views[idx] if idx < len(raw_views) else VehicleView.UNSPECIFIED.value
+        uploaded.append(
+            validate_uploaded_image(
+                image_bytes=payload,
+                file_name=upload.filename or f"upload_{idx}.png",
+                vehicle_view=view_val,
+                mime_type=upload.content_type,
+            )
+        )
+
+    return raw_spec, uploaded
 
 
 def _serialize_session_payload(state: dict[str, Any]) -> dict[str, Any]:
@@ -497,51 +632,30 @@ def create_app(
 
     @app.post("/api/appraisals/sessions", status_code=201)
     async def create_appraisal_session(
+        request: Request,
         spec_json: str = Form(...),
         views_json: str = Form(default="[]"),
         conf_threshold: float = Form(default=DEFAULT_CONFIDENCE_THRESHOLD),
         actor: str = Form(default="web_appraiser"),
         images: list[UploadFile] = File(default=[]),
     ) -> dict[str, Any]:
-        try:
-            raw_spec = json.loads(spec_json)
-            if not isinstance(raw_spec, dict):
-                raise InvalidSpecificationError("spec_json must encode a JSON object.")
-        except json.JSONDecodeError as exc:
-            raise InvalidSpecificationError(f"Invalid spec_json payload: {exc}") from exc
-
-        try:
-            raw_views = json.loads(views_json)
-            if not isinstance(raw_views, list):
-                raise ImageValidationError("views_json must encode a JSON array.")
-        except json.JSONDecodeError as exc:
-            raise ImageValidationError(f"Invalid views_json payload: {exc}") from exc
-
-        if raw_views and len(raw_views) != len(images):
-            raise ImageValidationError(
-                "Length of views_json must match the number of uploaded images when supplied."
-            )
-
-        uploaded: list[UploadedImage] = []
-        for idx, upload in enumerate(images):
-            payload = await upload.read()
-            view_val = raw_views[idx] if idx < len(raw_views) else VehicleView.UNSPECIFIED.value
-            uploaded.append(
-                validate_uploaded_image(
-                    image_bytes=payload,
-                    file_name=upload.filename or f"upload_{idx}.png",
-                    vehicle_view=view_val,
-                    mime_type=upload.content_type,
-                )
-            )
+        raw_spec, uploaded = await _parse_and_ingest_uploads(
+            request=request,
+            spec_json=spec_json,
+            views_json=views_json,
+            images=images,
+        )
 
         svc: AppraisalService = app.state.appraisal_service
         try:
-            session = svc.start_session(
-                spec=raw_spec,
-                uploaded_images=uploaded,
-                conf_threshold=conf_threshold,
-                actor=actor,
+            session = await anyio.to_thread.run_sync(
+                functools.partial(
+                    svc.start_session,
+                    spec=raw_spec,
+                    uploaded_images=uploaded,
+                    conf_threshold=conf_threshold,
+                    actor=actor,
+                )
             )
         except (
             InvalidSpecificationError,
@@ -607,49 +721,28 @@ def create_app(
 
     @app.post("/api/ai-demo/appraisals", status_code=201)
     async def run_ai_demo_appraisal(
+        request: Request,
         spec_json: str = Form(...),
         views_json: str = Form(default="[]"),
         conf_threshold: float = Form(default=DEFAULT_CONFIDENCE_THRESHOLD),
         images: list[UploadFile] = File(default=[]),
     ) -> dict[str, Any]:
-        try:
-            raw_spec = json.loads(spec_json)
-            if not isinstance(raw_spec, dict):
-                raise InvalidSpecificationError("spec_json must encode a JSON object.")
-        except json.JSONDecodeError as exc:
-            raise InvalidSpecificationError(f"Invalid spec_json payload: {exc}") from exc
-
-        try:
-            raw_views = json.loads(views_json)
-            if not isinstance(raw_views, list):
-                raise ImageValidationError("views_json must encode a JSON array.")
-        except json.JSONDecodeError as exc:
-            raise ImageValidationError(f"Invalid views_json payload: {exc}") from exc
-
-        if raw_views and len(raw_views) != len(images):
-            raise ImageValidationError(
-                "Length of views_json must match the number of uploaded images when supplied."
-            )
-
-        uploaded: list[UploadedImage] = []
-        for idx, upload in enumerate(images):
-            payload = await upload.read()
-            view_val = raw_views[idx] if idx < len(raw_views) else VehicleView.UNSPECIFIED.value
-            uploaded.append(
-                validate_uploaded_image(
-                    image_bytes=payload,
-                    file_name=upload.filename or f"upload_{idx}.png",
-                    vehicle_view=view_val,
-                    mime_type=upload.content_type,
-                )
-            )
+        raw_spec, uploaded = await _parse_and_ingest_uploads(
+            request=request,
+            spec_json=spec_json,
+            views_json=views_json,
+            images=images,
+        )
 
         ai_svc: AiOnlyAppraisalService = app.state.ai_only_service
         try:
-            report: AiOnlyAppraisalReport = ai_svc.run_appraisal(
-                spec=raw_spec,
-                uploaded_images=uploaded,
-                conf_threshold=conf_threshold,
+            report: AiOnlyAppraisalReport = await anyio.to_thread.run_sync(
+                functools.partial(
+                    ai_svc.run_appraisal,
+                    spec=raw_spec,
+                    uploaded_images=uploaded,
+                    conf_threshold=conf_threshold,
+                )
             )
         except (InvalidSpecificationError, ImageValidationError):
             raise

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from dataclasses import dataclass
+import threading
 from typing import Any, Optional, Union
 from uuid import uuid4
 
@@ -94,6 +95,7 @@ class AiOnlyAppraisalService:
         self._damage_service = damage_service
         self._ai_gemini_service = ai_gemini_service or AiOnlyGeminiService()
         self._sessions: dict[str, _AiDemoSessionRecord] = {}
+        self._lock = threading.Lock()
 
     @property
     def perception_configured(self) -> bool:
@@ -189,14 +191,16 @@ class AiOnlyAppraisalService:
             provisional_valuation=provisional_valuation,
             final_explanation=final_narrative,
         )
-        self._sessions[session_id] = _AiDemoSessionRecord(
-            report=report,
-            uploaded_images=images_tuple,
-        )
+        with self._lock:
+            self._sessions[session_id] = _AiDemoSessionRecord(
+                report=report,
+                uploaded_images=images_tuple,
+            )
         return report
 
     def get_report(self, session_id: str) -> AiOnlyAppraisalReport:
-        rec = self._sessions.get(session_id)
+        with self._lock:
+            rec = self._sessions.get(session_id)
         if rec is None:
             raise ReviewSessionNotFoundError(
                 f"AI-only appraisal session '{session_id}' was not found."
@@ -204,7 +208,8 @@ class AiOnlyAppraisalService:
         return rec.report
 
     def get_uploaded_image(self, session_id: str, image_id: str) -> UploadedImage:
-        rec = self._sessions.get(session_id)
+        with self._lock:
+            rec = self._sessions.get(session_id)
         if rec is None:
             raise ReviewSessionNotFoundError(
                 f"AI-only appraisal session '{session_id}' was not found."

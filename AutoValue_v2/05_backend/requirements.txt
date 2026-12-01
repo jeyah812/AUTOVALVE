@@ -1,0 +1,32 @@
+# AutoValue v2 — Pinned Backend Direct Dependencies
+# Verified against working Python 3.11.9 runtime environment (2026-11-29).
+# Note: Model checkpoints (models/catboost_price_model.pkl and models/cardd_best.pt)
+# are provisioned separately from pip packages; see AutoValue_v2/05_backend/README.md.
+
+# Web API & Async Runtime
+anyio==4.14.2
+fastapi==0.165.0
+pydantic==2.13.4
+python-dotenv==1.2.3
+python-multipart==0.0.34
+uvicorn==0.54.0
+
+# Tabular Valuation & Core Scientific Stack
+catboost==1.2.10
+joblib==1.5.3
+numpy==2.4.2
+pandas==2.3.3
+scikit-learn==1.9.0
+
+# Vision Perception & Image Validation
+pillow==13.0.0
+torch==2.15.0
+torchvision==0.29.2
+ultralytics==8.4.216
+
+# Multimodal LLM SDK
+google-genai==3.6.1
+
+# Verification & Test Client Stack
+httpx==0.28.1
+pytest==9.2.0

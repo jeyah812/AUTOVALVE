@@ -51,6 +51,87 @@ function GeminiStatusPill({
   );
 }
 
+interface DeductionBasisMeta {
+  label: string;
+  badgeClasses: string;
+  summary: string;
+  isFallbackInvolved: boolean;
+}
+
+function getDeductionBasisMeta(
+  basis?: string,
+  hasFallbackFlag?: boolean
+): DeductionBasisMeta {
+  switch (basis) {
+    case "gemini_live":
+      return {
+        label: "Live Gemini Assessment",
+        badgeClasses: "bg-emerald-50 text-emerald-800 border-emerald-200",
+        summary:
+          "Deductions reflect live Gemini multimodal assessment (provisional AI guidance, not verified workshop quotes).",
+        isFallbackInvolved: Boolean(hasFallbackFlag),
+      };
+    case "heuristic_fallback":
+      return {
+        label: "Deterministic Heuristic Fallback",
+        badgeClasses: "bg-amber-50 text-amber-900 border-amber-300",
+        summary:
+          "Deductions use deterministic heuristic fallback estimates rather than live Gemini output. Heuristic estimates are non-empirical and are NOT verified workshop repair costs.",
+        isFallbackInvolved: true,
+      };
+    case "mixed":
+      return {
+        label: "Mixed (Live Gemini + Heuristic Fallback)",
+        badgeClasses: "bg-amber-50 text-amber-900 border-amber-300",
+        summary:
+          "Provisional deduction combines live Gemini assessments with deterministic heuristic fallback estimates for omitted candidate(s). Heuristic values are non-empirical and are NOT verified workshop repair costs.",
+        isFallbackInvolved: true,
+      };
+    case "none":
+      return {
+        label: "No Damage Deductions",
+        badgeClasses: "bg-slate-100 text-slate-700 border-slate-200",
+        summary: "No damage deductions were applied to the CatBoost baseline.",
+        isFallbackInvolved: false,
+      };
+    default: {
+      const normalized =
+        typeof basis === "string" && basis.trim() ? basis.trim() : "unspecified";
+      return {
+        label: `Provenance: ${normalized}`,
+        badgeClasses: "bg-slate-100 text-slate-700 border-slate-300",
+        summary: hasFallbackFlag
+          ? "Provisional deductions include deterministic heuristic fallback estimates, which are NOT verified workshop repair costs."
+          : "Deduction provenance metadata unavailable or unrecognized.",
+        isFallbackInvolved: Boolean(hasFallbackFlag),
+      };
+    }
+  }
+}
+
+function AssessmentSourceBadge({ source }: { source?: string }): JSX.Element {
+  if (source === "gemini_live") {
+    return (
+      <span className="text-[11px] font-medium px-2 py-0.5 rounded-full border bg-emerald-50 text-emerald-800 border-emerald-200">
+        Source: Live Gemini
+      </span>
+    );
+  }
+  if (source === "heuristic_fallback") {
+    return (
+      <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full border bg-amber-50 text-amber-900 border-amber-300">
+        Source: Heuristic Fallback (Not Verified)
+      </span>
+    );
+  }
+  const label = typeof source === "string" && source.trim() ? source.trim() : "Unspecified";
+  return (
+    <span className="text-[11px] font-medium px-2 py-0.5 rounded-full border bg-slate-100 text-slate-700 border-slate-300">
+      Source: {label}
+    </span>
+  );
+}
+
 export function AiDemoReportStep({
   report,
   onStartNew,
@@ -61,6 +142,10 @@ export function AiDemoReportStep({
   const detections = report.detection_batch?.detections ?? [];
   const assessments = report.damage_assessment.assessments;
   const pv = report.provisional_valuation;
+  const basisMeta = getDeductionBasisMeta(
+    pv.deduction_basis,
+    pv.has_fallback_heuristic_estimates
+  );
 
   return (
     <div className="space-y-6">
@@ -161,6 +246,14 @@ export function AiDemoReportStep({
                 : ""}
               )
             </div>
+            <div className="pt-1">
+              <span
+                data-testid="deduction-basis-badge"
+                className={`inline-block px-2 py-0.5 rounded-full border text-[11px] font-semibold ${basisMeta.badgeClasses}`}
+              >
+                {basisMeta.label}
+              </span>
+            </div>
           </div>
 
           <div className="rounded-xl border-2 border-blue-300 bg-blue-50/70 p-5 space-y-2">
@@ -257,12 +350,34 @@ export function AiDemoReportStep({
             <h3 className="text-sm font-semibold text-slate-900">
               Gemini Damage Assessment & Estimated Repair Breakdown ({assessments.length})
             </h3>
-            <GeminiStatusPill
-              status={report.damage_assessment.status}
-              requestedModel={report.damage_assessment.requested_model}
-              modelUsed={report.damage_assessment.model_used}
-            />
+            <div className="flex flex-wrap items-center gap-2">
+              <span
+                className={`px-2.5 py-0.5 rounded-full border text-xs font-medium ${basisMeta.badgeClasses}`}
+              >
+                {basisMeta.label}
+              </span>
+              <GeminiStatusPill
+                status={report.damage_assessment.status}
+                requestedModel={report.damage_assessment.requested_model}
+                modelUsed={report.damage_assessment.model_used}
+              />
+            </div>
           </div>
+
+          {basisMeta.isFallbackInvolved && (
+            <div
+              data-testid="heuristic-fallback-banner"
+              className="rounded-lg border border-amber-300 bg-amber-50 p-3.5 text-xs text-amber-950 flex items-start gap-2.5"
+            >
+              <AlertTriangle className="h-4 w-4 text-amber-700 shrink-0 mt-0.5" />
+              <div className="space-y-0.5">
+                <div className="font-semibold">
+                  Deterministic Heuristic Fallback Notice ({basisMeta.label})
+                </div>
+                <p className="leading-relaxed">{basisMeta.summary}</p>
+              </div>
+            </div>
+          )}
 
           {report.damage_assessment.notice && (
             <div className="rounded-lg bg-slate-100 border border-slate-200 p-3 text-xs text-slate-700">
@@ -293,6 +408,7 @@ export function AiDemoReportStep({
                       >
                         Gemini Severity: {formatSeverityLabel(item.estimated_severity)}
                       </span>
+                      <AssessmentSourceBadge source={item.assessment_source} />
                       {item.yolo_confidence !== null && (
                         <span className="text-[11px] font-mono text-slate-600 bg-white border border-slate-200 px-2 py-0.5 rounded">
                           YOLO Conf: {(item.yolo_confidence * 100).toFixed(1)}%

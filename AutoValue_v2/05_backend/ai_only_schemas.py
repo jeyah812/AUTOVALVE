@@ -66,6 +66,7 @@ class AiDamageAssessmentItem(AiOnlySchema):
     explanation: str = Field(min_length=1)
 
     # Overlap & deduction audit metadata (populated by ai_only_valuation)
+    assessment_source: Literal["gemini_live", "heuristic_fallback"] = "gemini_live"
     is_duplicate: bool = False
     duplicate_of_damage_id: Optional[str] = None
     deduction_counted: bool = True
@@ -126,6 +127,8 @@ class AiProvisionalValuation(AiOnlySchema):
     deduction_count_applied: int = Field(ge=0)
     duplicate_suppressed_count: int = Field(ge=0)
     excessive_deduction_capped: bool = False
+    deduction_basis: Literal["none", "gemini_live", "heuristic_fallback", "mixed"] = "none"
+    has_fallback_heuristic_estimates: bool = False
     validation_notes: tuple[str, ...] = Field(default_factory=tuple)
     workshop_catalog_status: Literal["SEPARATE_UNVERIFIED_CATALOG_NOT_USED"] = (
         "SEPARATE_UNVERIFIED_CATALOG_NOT_USED"

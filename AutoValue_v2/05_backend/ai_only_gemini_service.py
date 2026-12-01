@@ -51,6 +51,7 @@ except ImportError:
 
 
 DEFAULT_GEMINI_MODEL_ID = "gemini-3.8-flash"
+MAX_GEMINI_IMAGES_PER_CALL = 6
 FALLBACK_CANDIDATE_MODELS: tuple[str, ...] = (
     "gemini-3.6-flash",
     "gemini-3.5-flash-lite",
@@ -375,11 +376,11 @@ class AiOnlyGeminiService:
         items: list[AiDamageAssessmentItem] = []
         for det in detections:
             sev = _infer_fallback_severity(det.confidence)
-            cost_min, cost_max, ded = _FALLBACK_COST_GUIDE[(det.damage_category if hasattr(det, "damage_category") else det.damage_class.value, sev.value)]
+            cost_min, cost_max, ded = _FALLBACK_COST_GUIDE[(det.damage_class.value, sev.value)]
             uncertainty = (
                 "Low YOLO confidence near 0.25 threshold; visual verification recommended."
                 if det.confidence < 0.45
-                else "Estimated deterministically without live Gemini multimodal response."
+                else "Estimated deterministically via heuristic table without live Gemini multimodal response."
             )
             if not perception_available and uploaded_images_count == 0:
                 uncertainty = "No images or perception available."
@@ -397,9 +398,10 @@ class AiOnlyGeminiService:
                     suggested_deduction=ded,
                     uncertainty=uncertainty,
                     explanation=(
-                        f"Deterministic fallback provisional estimate for visible '{det.damage_class.value}' "
-                        f"({sev.value} heuristic tier)."
+                        f"Deterministic heuristic fallback provisional estimate for visible "
+                        f"'{det.damage_class.value}' ({sev.value} heuristic tier; non-empirical)."
                     ),
+                    assessment_source="heuristic_fallback",
                     source_image_id=det.image_id,
                     source_vehicle_view=det.vehicle_view,
                     yolo_confidence=det.confidence,
@@ -409,13 +411,43 @@ class AiOnlyGeminiService:
         return tuple(items)
 
     @staticmethod
+    def _find_duplicate_cycle_ids(
+        items: Sequence[AiDamageAssessmentItem],
+    ) -> tuple[str, ...]:
+        """Return sorted damage_ids participating in any cycle along duplicate_of_damage_id."""
+        parent_by_id = {
+            item.damage_id: item.duplicate_of_damage_id
+            for item in items
+            if item.duplicate_of_damage_id is not None
+        }
+        cycle_nodes: set[str] = set()
+        for start_id in parent_by_id:
+            visited: list[str] = []
+            visited_set: set[str] = set()
+            curr: Optional[str] = start_id
+            while curr is not None and curr in parent_by_id:
+                if curr in visited_set:
+                    cycle_start = visited.index(curr)
+                    cycle_nodes.update(visited[cycle_start:])
+                    break
+                visited.append(curr)
+                visited_set.add(curr)
+                curr = parent_by_id.get(curr)
+        return tuple(sorted(cycle_nodes))
+
+    @staticmethod
     def _parse_and_validate_assessments(
         raw_text: str,
         detections: Sequence[DamageDetection],
+        perception_available: bool = True,
+        uploaded_images_count: int = 0,
+        all_detections: Optional[Sequence[DamageDetection]] = None,
     ) -> tuple[bool, tuple[AiDamageAssessmentItem, ...], tuple[str, ...]]:
         """
         Strictly parse and validate Gemini JSON output into AiDamageAssessmentItem tuples.
-        Rejects missing fields, negative costs, min > max, NaN/Inf, or invalid damage classes.
+        Enforces exact YOLO candidate ID matching, category parity, complete-collection
+        duplicate references (across batches), cycle rejection, and prevents unsupported
+        Gemini hallucinations from affecting price.
         """
         cleaned = _strip_json_fences(raw_text)
         try:
@@ -430,7 +462,21 @@ class AiOnlyGeminiService:
         else:
             return False, (), ("Gemini JSON missing top-level 'assessments' list.",)
 
+        # Prevent unsupported hallucinated deductions when zero YOLO candidates exist
+        if not detections:
+            if raw_list:
+                return (
+                    False,
+                    (),
+                    ("Unsupported Gemini damage assessments returned when zero YOLO detections exist.",),
+                )
+            return True, (), ()
+
         det_by_id = {det.detection_id: det for det in detections}
+        all_det_by_id = {
+            det.detection_id: det
+            for det in (all_detections if all_detections is not None else detections)
+        }
         required_fields = (
             "damage_id",
             "damage_category",
@@ -445,27 +491,58 @@ class AiOnlyGeminiService:
 
         validated: list[AiDamageAssessmentItem] = []
         warnings: list[str] = []
+        errors: list[str] = []
+        seen_ids: set[str] = set()
 
         for idx, entry in enumerate(raw_list):
             if not isinstance(entry, dict):
-                return False, (), (f"Assessment entry #{idx} is not a JSON object.",)
+                errors.append(f"Assessment entry #{idx} is not a JSON object.")
+                continue
             missing = [f for f in required_fields if f not in entry or entry[f] is None]
             if missing:
-                return False, (), (f"Assessment entry #{idx} missing required fields: {missing}",)
+                errors.append(f"Assessment entry #{idx} missing required fields: {missing}")
+                continue
 
             dmg_id = str(entry["damage_id"]).strip()
             matched_det = det_by_id.get(dmg_id)
-            if detections and matched_det is None and len(raw_list) == len(detections):
-                matched_det = detections[idx]
-                dmg_id = matched_det.detection_id
-                warnings.append(f"Aligned assessment #{idx} damage_id to YOLO '{dmg_id}'.")
+            if matched_det is None:
+                errors.append(
+                    f"Invalid Gemini damage_id '{dmg_id}' at entry #{idx}: not present in YOLO candidates."
+                )
+                continue
+            if dmg_id in seen_ids:
+                errors.append(f"Duplicate Gemini assessment entry for damage_id '{dmg_id}'.")
+                continue
 
             try:
                 category = CarDDDamageClass(str(entry["damage_category"]).strip().lower())
+                if category is not matched_det.damage_class:
+                    errors.append(
+                        f"Category mismatch for damage_id '{dmg_id}': Gemini returned '{category.value}', "
+                        f"YOLO detected '{matched_det.damage_class.value}'."
+                    )
+                    continue
+
                 severity = AiSeverityEnum(str(entry["estimated_severity"]).strip().lower())
                 dup_flag = bool(entry.get("is_duplicate", False))
                 dup_ref_raw = entry.get("duplicate_of_damage_id")
                 dup_ref = str(dup_ref_raw).strip() if dup_ref_raw else None
+
+                if dup_flag and not dup_ref:
+                    errors.append(
+                        f"Assessment '{dmg_id}' marked is_duplicate=True without duplicate_of_damage_id."
+                    )
+                    continue
+                if dup_ref is not None:
+                    if dup_ref == dmg_id:
+                        errors.append(f"Self-referential duplicate_of_damage_id '{dup_ref}' on '{dmg_id}'.")
+                        continue
+                    if dup_ref not in all_det_by_id:
+                        errors.append(
+                            f"Invalid duplicate_of_damage_id '{dup_ref}' on '{dmg_id}': target ID not found in YOLO candidates."
+                        )
+                        continue
+
                 item = AiDamageAssessmentItem(
                     damage_id=dmg_id,
                     damage_category=category,
@@ -476,43 +553,59 @@ class AiOnlyGeminiService:
                     suggested_deduction=float(entry["suggested_deduction"]),
                     uncertainty=str(entry["uncertainty"]).strip(),
                     explanation=str(entry["explanation"]).strip(),
+                    assessment_source="gemini_live",
                     is_duplicate=dup_flag or (dup_ref is not None),
                     duplicate_of_damage_id=dup_ref,
-                    source_image_id=matched_det.image_id if matched_det else None,
-                    source_vehicle_view=matched_det.vehicle_view if matched_det else VehicleView.UNSPECIFIED,
-                    yolo_confidence=matched_det.confidence if matched_det else None,
-                    bbox_xyxy=matched_det.bbox_xyxy if matched_det else None,
+                    source_image_id=matched_det.image_id,
+                    source_vehicle_view=matched_det.vehicle_view,
+                    yolo_confidence=matched_det.confidence,
+                    bbox_xyxy=matched_det.bbox_xyxy,
                 )
             except Exception as exc:
-                return False, (), (f"Assessment entry #{idx} failed schema validation: {exc}",)
+                errors.append(f"Assessment entry #{idx} failed schema validation: {exc}")
+                continue
+            seen_ids.add(dmg_id)
             validated.append(item)
 
-        if detections and not validated:
-            return False, (), ("YOLO reported detections but Gemini returned zero assessment entries.",)
+        if errors:
+            return False, (), tuple(errors)
+
+        cycle_ids = AiOnlyGeminiService._find_duplicate_cycle_ids(validated)
+        if cycle_ids:
+            return (
+                False,
+                (),
+                (
+                    f"Cyclic duplicate_of_damage_id relationship rejected across assessments: {list(cycle_ids)}.",
+                ),
+            )
+
+        if not validated:
+            return False, (), ("YOLO reported detections but Gemini returned zero valid assessments.",)
+
+        # Backfill any YOLO candidate omitted by Gemini with explicit heuristic fallback provenance
+        missing_dets = [det for det in detections if det.detection_id not in seen_ids]
+        if missing_dets:
+            fallback_missing = AiOnlyGeminiService._build_fallback_assessments(
+                missing_dets,
+                perception_available=perception_available,
+                uploaded_images_count=uploaded_images_count,
+            )
+            validated.extend(fallback_missing)
+            warnings.append(
+                f"Gemini omitted {len(missing_dets)} YOLO candidate(s); backfilled with heuristic_fallback estimates."
+            )
 
         return True, tuple(validated), tuple(warnings)
 
-    def assess_damage(
+    def _assess_chunk(
         self,
         pricing: PricingResponse,
-        detection_batch: Optional[DamageDetectionBatch],
-        uploaded_images: Sequence[UploadedImage],
+        chunk_images: Sequence[UploadedImage],
+        chunk_detections: Sequence[DamageDetection],
         perception_available: bool,
+        all_detections: Optional[Sequence[DamageDetection]] = None,
     ) -> AiDamageAssessmentBatch:
-        """Assess YOLO detections + vehicle images with Gemini multimodal JSON output or honest fallback."""
-        detections = detection_batch.detections if detection_batch is not None else ()
-        requested_model = self.resolve_model_id()
-
-        if not uploaded_images and not detections:
-            return AiDamageAssessmentBatch(
-                status=AiGeminiCallStatus.FALLBACK_DETERMINISTIC,
-                requested_model=requested_model,
-                model_used=None,
-                assessments=(),
-                parsed_valid=True,
-                notice="No vehicle images were uploaded; AI visual damage assessment skipped without inventing defects.",
-            )
-
         context_payload = {
             "vehicle_specifications": dict(pricing.features_used),
             "tier1_base_price_inr": pricing.predicted_base_price,
@@ -524,7 +617,7 @@ class AiOnlyGeminiService:
                     "vehicle_view": img.vehicle_view.value,
                     "dimensions": f"{img.width}x{img.height}",
                 }
-                for img in uploaded_images
+                for img in chunk_images
             ],
             "yolo_candidates": [
                 {
@@ -535,7 +628,7 @@ class AiOnlyGeminiService:
                     "yolo_confidence": round(d.confidence, 4),
                     "bbox_xyxy": [round(v, 4) for v in d.bbox_xyxy],
                 }
-                for d in detections
+                for d in chunk_detections
             ],
         }
 
@@ -547,7 +640,7 @@ class AiOnlyGeminiService:
         if self._injected_client is None:
             from google.genai import types
 
-            for img in list(uploaded_images)[:6]:
+            for img in chunk_images:
                 contents.append(types.Part.from_bytes(data=img.image_bytes, mime_type=img.mime_type))
 
         ok, raw_text, req_model, used_model, api_notice = self._invoke_with_retry_and_fallback(
@@ -558,7 +651,13 @@ class AiOnlyGeminiService:
         )
 
         if ok and raw_text:
-            valid, parsed_items, warnings = self._parse_and_validate_assessments(raw_text, detections)
+            valid, parsed_items, warnings = self._parse_and_validate_assessments(
+                raw_text,
+                chunk_detections,
+                perception_available=perception_available,
+                uploaded_images_count=len(chunk_images),
+                all_detections=all_detections,
+            )
             if valid:
                 return AiDamageAssessmentBatch(
                     status=AiGeminiCallStatus.GEMINI_LIVE,
@@ -570,7 +669,9 @@ class AiOnlyGeminiService:
                     validation_warnings=warnings,
                     notice=api_notice,
                 )
-            fallback_items = self._build_fallback_assessments(detections, perception_available, len(uploaded_images))
+            fallback_items = self._build_fallback_assessments(
+                chunk_detections, perception_available, len(chunk_images)
+            )
             warn_msg = "; ".join(warnings)
             return AiDamageAssessmentBatch(
                 status=AiGeminiCallStatus.FALLBACK_DETERMINISTIC,
@@ -580,10 +681,12 @@ class AiOnlyGeminiService:
                 raw_response_excerpt=raw_text[:500],
                 parsed_valid=False,
                 validation_warnings=warnings,
-                notice=f"Gemini JSON validation failed ({warn_msg}); using deterministic fallback.",
+                notice=f"Gemini JSON validation failed ({warn_msg}); using heuristic fallback.",
             )
 
-        fallback_items = self._build_fallback_assessments(detections, perception_available, len(uploaded_images))
+        fallback_items = self._build_fallback_assessments(
+            chunk_detections, perception_available, len(chunk_images)
+        )
         return AiDamageAssessmentBatch(
             status=AiGeminiCallStatus.FALLBACK_DETERMINISTIC,
             requested_model=req_model,
@@ -591,6 +694,109 @@ class AiOnlyGeminiService:
             assessments=fallback_items,
             parsed_valid=True,
             notice=api_notice,
+        )
+
+    def assess_damage(
+        self,
+        pricing: PricingResponse,
+        detection_batch: Optional[DamageDetectionBatch],
+        uploaded_images: Sequence[UploadedImage],
+        perception_available: bool,
+    ) -> AiDamageAssessmentBatch:
+        """
+        Assess YOLO detections + vehicle images with Gemini multimodal JSON output or honest fallback.
+        Partitions >6 images into <=6-image batches so every YOLO candidate receives its visual image.
+        """
+        detections = list(detection_batch.detections) if detection_batch is not None else []
+        images_list = list(uploaded_images)
+        requested_model = self.resolve_model_id()
+
+        if not images_list and not detections:
+            return AiDamageAssessmentBatch(
+                status=AiGeminiCallStatus.FALLBACK_DETERMINISTIC,
+                requested_model=requested_model,
+                model_used=None,
+                assessments=(),
+                parsed_valid=True,
+                notice="No vehicle images were uploaded; AI visual damage assessment skipped without inventing defects.",
+            )
+
+        if len(images_list) <= MAX_GEMINI_IMAGES_PER_CALL:
+            return self._assess_chunk(pricing, images_list, detections, perception_available)
+
+        # Multi-batch chunking so >6 uploaded images NEVER strip visual evidence from YOLO candidates
+        all_assessments: list[AiDamageAssessmentItem] = []
+        all_warnings: list[str] = []
+        notices: list[str] = []
+        any_fallback = False
+        all_parsed_valid = True
+        used_models: list[str] = []
+        raw_excerpts: list[str] = []
+
+        attached_image_ids = {img.image_id for img in images_list}
+        orphan_detections = [d for d in detections if d.image_id not in attached_image_ids]
+
+        for chunk_idx, start in enumerate(range(0, len(images_list), MAX_GEMINI_IMAGES_PER_CALL)):
+            chunk_imgs = images_list[start : start + MAX_GEMINI_IMAGES_PER_CALL]
+            chunk_ids = {img.image_id for img in chunk_imgs}
+            chunk_dets = [d for d in detections if d.image_id in chunk_ids]
+            if chunk_idx == 0 and orphan_detections:
+                chunk_dets.extend(orphan_detections)
+
+            chunk_res = self._assess_chunk(
+                pricing,
+                chunk_imgs,
+                chunk_dets,
+                perception_available,
+                all_detections=detections,
+            )
+            all_assessments.extend(chunk_res.assessments)
+            all_warnings.extend(chunk_res.validation_warnings)
+            if chunk_res.notice:
+                notices.append(f"batch_{chunk_idx + 1}: {chunk_res.notice}")
+            if chunk_res.status is not AiGeminiCallStatus.GEMINI_LIVE:
+                any_fallback = True
+            if not chunk_res.parsed_valid:
+                all_parsed_valid = False
+            if chunk_res.model_used:
+                used_models.append(chunk_res.model_used)
+            if chunk_res.raw_response_excerpt:
+                raw_excerpts.append(chunk_res.raw_response_excerpt[:240])
+
+        cross_cycle_ids = set(self._find_duplicate_cycle_ids(all_assessments))
+        if cross_cycle_ids:
+            det_by_id = {det.detection_id: det for det in detections}
+            replaced: list[AiDamageAssessmentItem] = []
+            for item in all_assessments:
+                if item.damage_id in cross_cycle_ids and item.damage_id in det_by_id:
+                    replaced.extend(
+                        self._build_fallback_assessments(
+                            [det_by_id[item.damage_id]],
+                            perception_available=perception_available,
+                            uploaded_images_count=len(images_list),
+                        )
+                    )
+                else:
+                    replaced.append(item)
+            all_assessments = replaced
+            any_fallback = True
+            all_parsed_valid = False
+            cycle_msg = (
+                f"Cyclic duplicate_of_damage_id relationship across image batches rejected for "
+                f"{sorted(cross_cycle_ids)}; reverted affected candidates to heuristic_fallback."
+            )
+            all_warnings.append(cycle_msg)
+            notices.append(cycle_msg)
+
+        return AiDamageAssessmentBatch(
+            status=AiGeminiCallStatus.FALLBACK_DETERMINISTIC if any_fallback else AiGeminiCallStatus.GEMINI_LIVE,
+            requested_model=requested_model,
+            model_used=used_models[0] if used_models else None,
+            assessments=tuple(all_assessments),
+            raw_response_excerpt=" | ".join(raw_excerpts)[:800] if raw_excerpts else None,
+            parsed_valid=all_parsed_valid,
+            validation_warnings=tuple(all_warnings),
+            notice="; ".join(notices) if notices else None,
         )
 
     def generate_final_explanation(
@@ -616,10 +822,13 @@ class AiOnlyGeminiService:
                     "estimated_repair_cost_max": item.estimated_repair_cost_max,
                     "applied_deduction": item.applied_deduction,
                     "is_duplicate": item.is_duplicate,
+                    "assessment_source": item.assessment_source,
                     "uncertainty": item.uncertainty,
                 }
                 for item in assessment_batch.assessments
             ],
+            "deduction_basis": provisional_valuation.deduction_basis,
+            "has_fallback_heuristic_estimates": provisional_valuation.has_fallback_heuristic_estimates,
             "total_repair_cost_min_inr": provisional_valuation.total_repair_cost_min_inr,
             "total_repair_cost_max_inr": provisional_valuation.total_repair_cost_max_inr,
             "total_ai_estimated_deduction_inr": provisional_valuation.total_ai_estimated_deduction_inr,
@@ -643,19 +852,31 @@ class AiOnlyGeminiService:
 
         defect_lines = (
             "\n".join(
-                f"- `{a.damage_category.value}` (`{a.estimated_severity.value}`): "
+                f"- `{a.damage_category.value}` (`{a.estimated_severity.value}`, source=`{a.assessment_source}`): "
                 f"Est. Repair INR {a.estimated_repair_cost_min:,.0f}–{a.estimated_repair_cost_max:,.0f}, "
                 f"Applied Deduction INR {a.applied_deduction:,.0f}"
                 + (" *(duplicate suppressed)*" if a.is_duplicate else "")
+                + (" *(deterministic heuristic estimate; non-verified)*" if a.assessment_source == "heuristic_fallback" else "")
                 for a in assessment_batch.assessments
             )
             if assessment_batch.assessments
             else "- No visible defects assessed."
         )
+        basis_label_map = {
+            "none": "No damage deductions applied",
+            "gemini_live": "Live Gemini multimodal estimates (AI-estimated, unverified by workshop)",
+            "heuristic_fallback": "Deterministic heuristic fallback estimates (non-empirical, unverified by workshop)",
+            "mixed": "Mixed live Gemini and deterministic heuristic fallback estimates (heuristic portions are non-empirical and unverified)",
+        }
+        basis_line = basis_label_map.get(
+            provisional_valuation.deduction_basis,
+            provisional_valuation.deduction_basis,
+        )
         fallback_md = (
             "### Final AI Appraisal Report (Deterministic Fallback)\n\n"
             f"*Notice: {notice}*\n\n"
             f"- **Original CatBoost Base Price:** INR {pricing.predicted_base_price:,.2f}\n"
+            f"- **Deduction Provenance (`{provisional_valuation.deduction_basis}`):** {basis_line}\n"
             f"- **Estimated Repair Cost Range:** INR {provisional_valuation.total_repair_cost_min_inr:,.2f} – "
             f"INR {provisional_valuation.total_repair_cost_max_inr:,.2f}\n"
             f"- **Total AI-Estimated Deduction:** INR {provisional_valuation.total_ai_estimated_deduction_inr:,.2f}\n"
